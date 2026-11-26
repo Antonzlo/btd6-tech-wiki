@@ -1,7 +1,7 @@
 """Links page and the home page."""
 from itertools import groupby
 from wiki import core
-from wiki.core import INDEX, PAGES, Raw, card, esc, page, page_icon, t, table
+from wiki.core import INDEX, PAGES, Raw, card, esc, icon, page, page_icon, t, table
 
 
 LINK_SECTIONS = [  # (anchor, section_title, [(title, url, what_it_is), ...])
@@ -46,12 +46,27 @@ def build_links():
 
 
 def build_index():
-    tiles = "".join(
-        f"<h2 class='group'>{esc(title)}</h2><div class='grid home-grid'>"
-        + "".join(f"<a class='tile page-tile' href='{f}'>{page_icon(f, 56)}<span><b>{esc(t(n, fallback=n))}</b><small>{esc(s)}</small></span></a>"
-                  for f, n, s, _ in items) + "</div>"
-        for title, items in ((k, list(v)) for k, v in groupby(PAGES[1:], key=lambda p: p[3])))
-    page("index.html", "BTD6 Tech Wiki",
-         "Точные числа Bloons TD 6 из файлов игры: урон и цены башен, уровни героев, HP боссов, "
-         "режимы, доход, баффы. Поиск по сайту: клавиша /.",
-         tiles)
+    featured = ("towers.html", "rounds.html", "bosses.html")
+    sections = {entry[0]: entry for entry in PAGES[1:]}
+
+    def tile(entry):
+        file, name, summary, _ = entry
+        return (f"<a class='tile page-tile' href='{file}'>{page_icon(file, 56)}"
+                f"<span><b>{esc(t(name, fallback=name))}</b><small>{esc(summary)}</small></span></a>")
+
+    tiles = []
+    for title, items in groupby(PAGES[1:], key=lambda p: p[3]):
+        tiles.append(f"<section class='home-section'><h2 class='group'>{esc(title)}</h2>"
+                     f"<div class='grid home-grid'>"
+                     f"{''.join(tile(entry) for entry in items if entry[0] not in featured)}</div></section>")
+
+    lead = ("Точные числа Bloons TD 6 из файлов игры: урон и цены башен, уровни героев, HP боссов, "
+            "режимы, доход, баффы.")
+    intro = (
+        "<header class='field-cover'><div class='field-copy'><h1>BTD6 Tech Wiki</h1>"
+        f"<p class='lead'>{esc(lead)}</p><a class='field-search' href='#q'>Поиск по вики <kbd>/</kbd></a></div>"
+        "<div class='field-art' aria-hidden='true'>"
+        f"{icon('towers', 'DartMonkey', 240)}{icon('bloons', 'Red', 76)}{icon('ui', 'boss-Bloonarius', 120)}</div></header>"
+        f"<div class='grid home-featured'>{''.join(tile(sections[file]) for file in featured)}</div>"
+    )
+    page("index.html", "BTD6 Tech Wiki", lead, "".join(tiles), intro=intro)

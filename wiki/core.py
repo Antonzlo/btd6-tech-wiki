@@ -311,7 +311,7 @@ def page_url(lang, file):
     return SITE_URL + ("" if lang == MAIN_LANG else f"{lang}/") + ("" if file == "index.html" else file)
 
 
-def page(file, title, lead, body, toc=()):
+def page(file, title, lead, body, toc=(), intro=None):
     # a sub-page lights its section: tower-X.html -> towers.html, hero-X -> heroes, map-X -> maps, rounds-X -> rounds
     stem = file.split("-", 1)[0]
     section = next((f for f, *_ in PAGES if f in (file, f"{stem}.html", f"{stem}s.html", f"{stem}es.html")), file)
@@ -326,6 +326,8 @@ def page(file, title, lead, body, toc=()):
                   f"<nav aria-label='На странице'>{toc_links}</nav></details>") if toc else ""
     full_title = 'BTD6 Tech Wiki' if file == 'index.html' else esc(title) + ' · BTD6 Tech Wiki'
     desc = esc(re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", lead))).strip()[:200])
+    if intro is None:
+        intro = f"<h1>{esc(title)}</h1><p class='lead'>{lead}</p>"
     url = page_url(LANG, file)
     head = (f"<meta charset=\"utf-8\"><meta name=\"color-scheme\" content=\"light dark\"><title>{full_title}</title>"
             f"<meta name=\"description\" content=\"{desc}\"><link rel=\"canonical\" href=\"{url}\">"
@@ -346,7 +348,7 @@ def page(file, title, lead, body, toc=()):
         "<div class='results empty' id='q-status' role='status'></div></div>"
         f"{switch}</header>"
         f"<div class='layout'><aside class='side'><h4>Разделы</h4><nav aria-label='Разделы'>{side}</nav>{toc_html}</aside>"
-        f"<main class='page-{file.removesuffix('.html')}'><h1>{esc(title)}</h1><p class='lead'>{lead}</p>"
+        f"<main class='page-{file.removesuffix('.html')}'>{intro}"
         f"{mobile_toc}{body}<footer class='foot'>Неофициальная фанатская вики. Данные, названия, тексты и изображения "
         "принадлежат <a href='https://ninjakiwi.com' rel='noopener'>Ninja Kiwi</a>. Данные выгружены через "
         "<a href='https://github.com/gurrenm3/BTD-Mod-Helper' rel='noopener'>BTD6 Mod Helper</a> и <a href='https://github.com/Antonzlo/btd6-knowledge-dumper' rel='noopener'>Knowledge Dumper</a>, иконки из спрайтов игры. "

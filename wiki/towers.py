@@ -284,15 +284,28 @@ def build_towers():
         if para:
             where[u] = f"{t('Paragon', fallback='Парагон')}: {t(u, fallback=u)}"
         kn = tower_knowledge(tid, folder, up_code)
+        category = esc(t(TOWER_SETS.get(base.get("towerSet")), fallback=""))
+        stats_title = "Базовые характеристики" if core.LANG == "ru" else "Base stats"
+        INDEX.append([name, "Башни", f"{file}#about", tid])
+        projectiles = variants["000"]["projectiles"]
+        base_stats = [("цена", price([base.get("cost", 0)])), ("дальность", base.get("range"))]
+        if len(projectiles) == 1:
+            base_stats.extend((label, projectiles[0][key]) for label, key in
+                              (("Урон", "damage"), ("Пробив.", "pierce"))
+                              if projectiles[0][key] is not None)
+        base_stats.append(("радиус места", base.get("radius")))
+        if xp_total:
+            base_stats.append(("XP на все пути", Raw(f"{fmt(xp_total)} XP")))
+        intro = (
+            "<header class='field-cover tower-cover'><div class='field-copy'>"
+            f"<a class='tower-category' href='towers.html#set-{esc(TOWER_SETS.get(base.get('towerSet'), ''))}'>"
+            f"{category}</a><h1>{esc(name)}</h1>"
+            f"{game_text(t(f'{tid} Description', f'{tid}Description'))}</div>"
+            f"<div class='field-art' aria-hidden='true'>{icon('towers', tid, 216)}</div></header>"
+        )
         body = (
             selector
-            + card("about", name,
-                 "<div class='hero-row'>" + icon('towers', tid, 120, 'ic portrait') + "<div>" + game_text(t(f"{tid} Description", f"{tid}Description"))
-                 + stats([("цена", price([base.get("cost", 0)])), ("дальность", base.get("range")),
-                          ("радиус места", base.get("radius")), ("категория", t(TOWER_SETS.get(base.get("towerSet")), fallback=""))]
-                         + ([("XP на все пути", Raw(f"{fmt(xp_total)} XP"))] if xp_total else []))
-                 + "</div></div>",
-                 en_id=tid, section="Башни")
+            + card("about", stats_title, stats(base_stats), en_id=tid, section=name)
             + card("upgrades", "Улучшения", f"<div class='paths'>{''.join(cols)}</div>{para}", section=name)
             + (card("abilities", "Способности", abilities_table(abils, lambda up: esc(where.get(up, t(up, fallback=up)))),
                     section=name) if abils else "")
@@ -308,9 +321,11 @@ def build_towers():
             + card("tiers", "Числа по тирам", tier_table(variants), section=name)
             + (card("knowledge", "Знания", knowledge_card(kn), section=name) if kn else "")
         )
-        page(file, name, esc(t(TOWER_SETS.get(base.get('towerSet')), fallback='')),
-             body, toc=[("about", "Описание"), ("upgrades", "Улучшения")] + ([("abilities", "Способности")] if abils else [])
-             + [("crosspath", "Кроссапгрейд"), ("tiers", "Числа по тирам")] + ([("knowledge", "Знания")] if kn else []))
+        page(file, name, category,
+             body, toc=[("about", stats_title),
+                        ("upgrades", "Улучшения")] + ([("abilities", "Способности")] if abils else [])
+             + [("crosspath", "Кроссапгрейд"), ("tiers", "Числа по тирам")] + ([("knowledge", "Знания")] if kn else []),
+             intro=intro)
         tiles.setdefault(base.get("towerSet"), []).append((tid, name, base.get("cost")))
     core.current_file = "towers.html"
     body = []

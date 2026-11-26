@@ -370,8 +370,138 @@ tbody tr:hover .mod-params.overflowing:not(.open)::after{background:linear-gradi
 .paragon li{display:flex;gap:14px;align-items:flex-start;padding-block:8px}
 .paragon li>div{flex:1;min-width:0}
 .para-ic{width:72px;height:72px}
-.home-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));max-width:1400px}
-.page-index>.lead,.page-index>.note,.page-index>.foot{max-width:1400px}
+.field-cover {
+  --cover-accent: #ffce61;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 34%);
+  align-items: center;
+  min-height: 280px;
+  overflow: hidden;
+  border: 1px solid #40594e;
+  border-radius: 22px;
+  background:
+    linear-gradient(90deg, #12251f 22%, #12251f00 84%),
+    repeating-linear-gradient(0deg, #9acf9b16 0 1px, transparent 1px 25px),
+    repeating-linear-gradient(90deg, #9acf9b16 0 1px, transparent 1px 25px),
+    radial-gradient(ellipse at 78% 50%, #426746, #182f27 65%);
+  color: #f4f7e9;
+}
+.field-copy {padding: clamp(20px, 4vw, 52px); padding-right: 0}
+.field-cover h1 {
+  font-size: clamp(2.25rem, 5.4vw, 5.1rem);
+  letter-spacing: -.055em;
+  line-height: .98;
+  text-wrap: initial;
+  color: inherit;
+  -webkit-text-stroke: 0;
+}
+.field-cover :is(.lead, .game) {max-width: 48ch; color: #d8e5d5}
+.field-cover .game {border: 0; padding: 0}
+.field-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--cover-accent);
+  color: #291c00;
+  font-weight: 750;
+}
+.field-search kbd {padding: 0 7px; border: 1px solid #291c0050; border-radius: 4px; font: 14px var(--code)}
+.field-art {position: relative; display: grid; place-items: center; min-width: 0; align-self: stretch}
+.field-art::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  background: repeating-radial-gradient(circle, #b2e59836 0 1px, transparent 1px 26px);
+  mask-image: radial-gradient(ellipse, #000 18%, transparent 72%);
+}
+.field-art .ic {
+  position: relative;
+  width: min(85%, 245px);
+  height: auto;
+  filter: drop-shadow(0 14px 14px #06110c90);
+}
+.field-art .ic:nth-child(2) {position: absolute; width: 20%; top: 15%; right: 13%; rotate: 12deg}
+.field-art .ic:nth-child(3) {position: absolute; width: 30%; right: 5%; bottom: 12%; rotate: 12deg}
+.home-featured {grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px 0 30px}
+.home-grid {grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr))}
+.home-section {margin-top: 28px}
+.home-section .group {margin: 0 0 12px; font-size: 20px}
+.page-index .page-tile {
+  position: relative;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  min-height: 65px;
+  box-shadow: none;
+}
+.page-index .page-tile:hover {border-color: var(--gold-text)}
+.page-index .page-tile b {font-size: 16px}
+.page-index .page-tile .ic {width: 37px; height: 37px; flex: none}
+.home-featured .page-tile {min-height: 86px; border-top: 2px solid var(--gold-text)}
+.home-featured .page-tile b {font-size: 20px}
+.home-featured .page-tile .ic {width: 48px; height: 48px}
+.tower-cover {min-height: 208px; margin-bottom: 16px}
+.tower-cover h1 {font-size: clamp(2rem, 4.5vw, 4.3rem); overflow-wrap: anywhere}
+.tower-cover .field-art .ic {width: min(76%, 180px)}
+.tower-category {display: inline-block; margin-bottom: 8px; color: var(--cover-accent); font-weight: 700}
+.tower-cover ~ #about, .tower-cover ~ #upgrades {border-radius: 12px}
+.tower-cover ~ #about .stats {gap: 0; margin-top: 14px}
+.tower-cover ~ #about .stat {
+  flex: 1 1 110px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 0;
+  border-left: 2px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+}
+.tower-cover ~ #about .stat b {font: 700 18px var(--code); white-space: nowrap}
+#upgrades .paths {gap: 0 14px; margin-top: 12px; grid-template-columns: repeat(3, minmax(0, 1fr))}
+#upgrades .path {
+  --path-color: var(--s1);
+  padding-inline: 10px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--sky);
+}
+#upgrades .path:nth-child(2) {--path-color: var(--s2)}
+#upgrades .path:nth-child(3) {--path-color: var(--s3)}
+#upgrades .path h3 {
+  margin: 0;
+  padding-block: 10px;
+  border-top: 3px solid var(--path-color);
+  color: var(--path-color);
+}
+#upgrades .path .up-ic {width: 36px; height: 36px}
+#upgrades .path .up-head {gap: 4px 8px}
+@media (max-width: 1090px) and (min-width: 861px), (max-width: 650px) {
+  #upgrades .paths {grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 12px}
+  #upgrades .path {display: block; grid-row: auto}
+  #upgrades .path ol {display: grid; gap: 0}
+}
+@media (max-width: 550px) {
+  .field-cover {min-height: 230px; grid-template-columns: minmax(0, 1fr) minmax(75px, 30%)}
+  .tower-cover {min-height: 180px}
+  .home-featured {grid-template-columns: minmax(0, 1fr); gap: 8px}
+  .home-featured .page-tile {min-height: 54px; border-top-width: 1px; border-left: 2px solid var(--gold-text)}
+  .home-featured .page-tile .ic {width: 34px; height: 34px}
+}
+@media (max-width: 860px) {
+  .layout:has(.field-cover) .side > nav:first-of-type {
+    padding-bottom: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--soft) transparent;
+  }
+  .layout:has(.field-cover) .side > nav:first-of-type::-webkit-scrollbar {display: block; height: 5px}
+}
 .buff-ic{width:32px;height:32px;flex:none;display:inline-block}
 .badge.yes b{background:var(--green-soft);color:var(--green)}
 .badge.no b{background:var(--red-soft);color:var(--red)}
