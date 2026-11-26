@@ -7,6 +7,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from wiki.social import HEIGHT as SOCIAL_HEIGHT, WIDTH as SOCIAL_WIDTH, render_cover
 
 
 ROOT = Path(__file__).resolve().parent.parent  # repo root: data/, style.css, site.js, site/
@@ -304,6 +305,8 @@ def card(anchor, title, body, en_id="", tagline="", section=""):
 current_file = "index.html"
 
 SITE_URL = "https://zlobinanton.ovh/btd6-tech-wiki/"  # where GitHub Pages serves site/; used by canonical links and sitemap.xml
+SOCIAL_DIR = "social"
+SOCIAL_LOCALES = {"en": "en_US", "ru": "ru_RU"}
 
 
 def page_url(lang, file):
@@ -311,10 +314,13 @@ def page_url(lang, file):
     return SITE_URL + ("" if lang == MAIN_LANG else f"{lang}/") + ("" if file == "index.html" else file)
 
 
-def page(file, title, lead, body, toc=(), intro=None):
+def page(file, title, lead, body, toc=(), intro=None, social_icon=None):
     # a sub-page lights its section: tower-X.html -> towers.html, hero-X -> heroes, map-X -> maps, rounds-X -> rounds
-    stem = file.split("-", 1)[0]
-    section = next((f for f, *_ in PAGES if f in (file, f"{stem}.html", f"{stem}s.html", f"{stem}es.html")), file)
+    stem, _, entity = file.removesuffix(".html").partition("-")
+    section, section_name, summary, _ = next(
+        (entry for entry in PAGES if entry[0] in (file, f"{stem}.html", f"{stem}s.html", f"{stem}es.html")),
+        (file, "Главная", "", ""),
+    )
     side = "".join(f"<a href='{f}'{(' class=on aria-current=' + ('page' if f == file else 'true')) if f == section else ''}>"
                    f"{esc(t(n, fallback=n))}</a>"
                    for f, n, *_ in PAGES)
@@ -325,10 +331,26 @@ def page(file, title, lead, body, toc=(), intro=None):
     mobile_toc = (f"<details class='mobile-toc'><summary>На странице</summary>"
                   f"<nav aria-label='На странице'>{toc_links}</nav></details>") if toc else ""
     full_title = 'BTD6 Tech Wiki' if file == 'index.html' else esc(title) + ' · BTD6 Tech Wiki'
-    desc = esc(re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", lead))).strip()[:200])
+    description = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", lead))).strip()
+    desc = esc((description or summary)[:200])
     if intro is None:
         intro = f"<h1>{esc(title)}</h1><p class='lead'>{lead}</p>"
     url = page_url(LANG, file)
+    social_image = Path(LANG) / Path(file).with_suffix(".png")
+    section_icon = SOCIAL_ICONS.get(section, ("towers", "DartMonkey"))
+    entity_kind = {"tower": "towers", "hero": "heroes"}.get(stem)
+    if social_icon is None and entity_kind and entity:
+        social_icon = (entity_kind, entity)
+    candidates = [social_icon, section_icon] if social_icon else [section_icon]
+    image_sources = []
+    for kind, oid in candidates:
+        source = icon_path(kind, oid)
+        if source.is_file():
+            image_sources.extend((source, DATA / SOCIAL_DIR / "art" / kind / source.with_suffix(".png").name))
+    cover_title = translate(title, html=False)
+    subtitle = translate(section_name, html=False)
+    render_cover(image_sources, DATA / SOCIAL_DIR / "lettering.png", cover_title, subtitle,
+                 SITE / SOCIAL_DIR / social_image)
     head = (f"<meta charset=\"utf-8\"><meta name=\"color-scheme\" content=\"light dark\"><title>{full_title}</title>"
             f"<meta name=\"description\" content=\"{desc}\"><link rel=\"canonical\" href=\"{url}\">"
             + "".join(f"<link rel=\"alternate\" hreflang=\"{lang}\" href=\"{page_url(lang, file)}\">" for lang in LANGS)
@@ -336,6 +358,15 @@ def page(file, title, lead, body, toc=(), intro=None):
             f"<meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"BTD6 Tech Wiki\">"
             f"<meta property=\"og:title\" content=\"{full_title}\"><meta property=\"og:description\" content=\"{desc}\">"
             f"<meta property=\"og:url\" content=\"{url}\">"
+            f"<meta property=\"og:locale\" content=\"{SOCIAL_LOCALES[LANG]}\">"
+            + "".join(f'<meta property="og:locale:alternate" content="{locale}">'
+                      for lang, locale in SOCIAL_LOCALES.items() if lang != LANG)
+            + f'<meta property="og:image" content="{SITE_URL}{SOCIAL_DIR}/{social_image.as_posix()}">'
+            '<meta property="og:image:type" content="image/png">'
+            f'<meta property="og:image:width" content="{SOCIAL_WIDTH}">'
+            f'<meta property="og:image:height" content="{SOCIAL_HEIGHT}">'
+            f'<meta property="og:image:alt" content="{esc(title)}">'
+            '<meta name="twitter:card" content="summary_large_image">'
             f"<link rel=\"icon\" type=\"image/webp\" href=\"{webp_uri(DATA / 'icons' / 'web' / 'towers' / 'DartMonkey.webp')}\">"
             f"<style>{CSS}</style>")
     content = (
@@ -416,9 +447,13 @@ def sort_bar(grid_id, options):
 
 # ---------- icons (game sprites via tools/game_icons.sh: data/icons/web/<kind>/<id>.webp) ----------
 
-def data_uri(kind, oid):
+def icon_path(kind, oid):
     # file names keep [A-Za-z0-9_-] of the id, like the dumper mod writes them
-    return webp_uri(DATA / "icons" / "web" / kind / (re.sub(r"[^A-Za-z0-9_-]", "_", oid) + ".webp"))
+    return DATA / "icons" / "web" / kind / (re.sub(r"[^A-Za-z0-9_-]", "_", oid) + ".webp")
+
+
+def data_uri(kind, oid):
+    return webp_uri(icon_path(kind, oid))
 
 
 def icon(kind, oid, size, cls="ic"):
@@ -434,6 +469,7 @@ PAGE_ICONS = {"paragon.html": ("ui", "paragon"), "bosses.html": ("ui", "boss-Blo
               "achievements.html": ("achievements", "117"),  # Achievement of Achievements, a medal
               "links.html": ("achievements", "120"),  # Social Butterfly, for wikis and community
               "maps.html": ("maps", "Tutorial")}  # Monkey Meadow
+SOCIAL_ICONS = {**PAGE_ICONS, "freeplay.html": ("bloons", "Zomg")}
 
 
 def page_icon(file, size):

@@ -502,7 +502,8 @@ def map_page(m, file, name, level, summary, geo):
         toc.append(("events", "Механики"))
     if not summary and not geo:
         body += "<p class='note'>Для этой карты нет дампа путей и препятствий: дампер пропускает карты только для браузерной версии.</p>"
-    page(file, name, f"{esc(level)}. Схема, пути, препятствия и механики карты.", body, toc)
+    page(file, name, f"{esc(level)}. Схема, пути, препятствия и механики карты.", body, toc,
+         social_icon=("maps", m["id"]))
 
 
 def mechanics(d):

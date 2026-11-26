@@ -36,3 +36,4 @@ done
 grep -v '^#' tools/ui_sprites.txt | while read -r key name; do
   if [ -f "$src/sprites/$name.png" ]; then one "$src/sprites/$name.png" "$web/ui/$key.webp"; else echo "no sprite $name for $key"; fi
 done
+python3 -I tools/social_art.py

@@ -296,11 +296,12 @@ def build_towers():
         base_stats.append(("радиус места", base.get("radius")))
         if xp_total:
             base_stats.append(("XP на все пути", Raw(f"{fmt(xp_total)} XP")))
+        description = game_text(t(f"{tid} Description", f"{tid}Description"))
         intro = (
             "<header class='field-cover tower-cover'><div class='field-copy'>"
             f"<a class='tower-category' href='towers.html#set-{esc(TOWER_SETS.get(base.get('towerSet'), ''))}'>"
             f"{category}</a><h1>{esc(name)}</h1>"
-            f"{game_text(t(f'{tid} Description', f'{tid}Description'))}</div>"
+            f"{description}</div>"
             f"<div class='field-art' aria-hidden='true'>{icon('towers', tid, 216)}</div></header>"
         )
         body = (
@@ -321,7 +322,7 @@ def build_towers():
             + card("tiers", "Числа по тирам", tier_table(variants), section=name)
             + (card("knowledge", "Знания", knowledge_card(kn), section=name) if kn else "")
         )
-        page(file, name, category,
+        page(file, name, description or category,
              body, toc=[("about", stats_title),
                         ("upgrades", "Улучшения")] + ([("abilities", "Способности")] if abils else [])
              + [("crosspath", "Кроссапгрейд"), ("tiers", "Числа по тирам")] + ([("knowledge", "Знания")] if kn else []),
