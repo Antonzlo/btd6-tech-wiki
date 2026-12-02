@@ -8,6 +8,7 @@ import re
 from wiki.buffs import EFFECT_RU, effect_line
 from wiki.core import DATA, Raw, card, esc, fmt, icon, label, load, page, short_type, t, table
 from wiki.place import tier_key
+from wiki.xp import base_round_xp
 
 # model types that bring cash in (not ones that only show it, collect it or scale damage by it)
 INCOME_RU = {
@@ -16,7 +17,7 @@ INCOME_RU = {
     "GiveCashOnPopModel": "Деньги за лопание", "CashbackZoneModel": "Больше денег при продаже",
     "BonusCashZoneModel": "Бонус к деньгам в зоне", "CashIncreaseModel": "Больше денег за лопание",
     "MonkeyCityIncomeSupportModel": "Бонус Monkey City к доходу башен", "BananaCashIncreaseSupportModel": "Больше денег с бананов",
-    "BountyHunterZoneModel": "Награда за шары", "AddCashOnProjectileExpireModel": "Деньги по истечении снаряда",
+    "AddCashOnProjectileExpireModel": "Деньги по истечении снаряда",
     "CashPerTowerInMakeshiftAreaModel": "Деньги за башни на площадке", "MonkeyBankerModel": "Доход банков",
     "EatBloonModel": "Бонус ловушки", "WallOfTreesModel": "Бонус Wall of Trees",
     "ThriveModel": "Бонус к доходу за шары",
@@ -34,7 +35,7 @@ def verdict(m, pickup=False, instant_expiry=False):
     distributeBonusIncome, else it goes to the owner too. Automatic farm cash with an immediate expiry uses
     Cash.Exhausted and follows distributeSalvage instead."""
     k = short_type(m)
-    if k in ("ThriveModel", "CashIncreaseModel"):
+    if k in ("ThriveModel", "CashIncreaseModel", "BonusCashZoneModel"):
         return SPLIT
     if k == "BananaCentralBuffModel":
         return "владельцу фермы, получившей бонус"
@@ -119,6 +120,8 @@ def sources():
                     parameters = (m["incomeModifier"],)
                 elif kind_ == "CashIncreaseModel":
                     parameters = (m["increase"], m["multiplier"])
+                elif kind_ == "BonusCashZoneModel":
+                    parameters = (m["multiplier"],)
                 elif kind_ == "CashPerTowerInRangeModel":
                     parameters = (m["baseCash"], tuple(m["extraCashPerTier"]), m["maxCashGeneration"])
                 elif kind_ == "CashbackZoneModel":
@@ -228,7 +231,7 @@ def build_coop():
     _, hard_base, hard_round_multiple = next(row for row in bonus_rows if row[0] == "Hard")
     chimps_first_bonus = hard_base + chimps_start * hard_round_multiple
     xp = load(DATA / "KnowledgeLayout" / "xp.json")
-    chimps_first_xp = xp["heroXpPerRound"][chimps_start - 1] * xp["trackDifficultyXpScale"]["Beginner"]
+    chimps_first_xp = base_round_xp(xp)[chimps_start - 1] * xp["trackDifficultyXpScale"]["Beginner"]
     income_set = load(DATA / "IncomeSets" / "DefaultIncomeSet.json")
     income_rows = []
     first_round = 1
@@ -293,7 +296,7 @@ def build_coop():
         repayment = doubled * collection_rate
         modifier_rows.append([players, pop_share, doubled, repayment, doubled - repayment])
     rules = table(["Откуда", "В коопе", "Основание"], [
-        ["Стартовые деньги", "делятся поровну", "Код игры: база режима делится на число игроков"],
+        ["Стартовые деньги", "делятся с учётом остатка", "Код игры: база режима делится на число игроков"],
         ["Деньги за лопание шаров", "делятся поровну", "Код игры: Simulation.UpdateStagedCash → AddSharedCash"],
         ["Бонус в конце раунда", "делится поровну до личных модификаторов, включая Double Cash, если он разрешён в режиме", "Код игры: AddSharedCash (EndOfRound)"],
         ["Перевод денег другому игроку", "получателю без Double Cash, с удержанием по его займу IMF", "Код игры: Simulation.SendCash → AddCash"],
@@ -351,6 +354,20 @@ def build_coop():
                         f" <small class='note'>Для отмеченных шаров к множителю дохода за лопание: "
                         f"+{fmt((model['multiplier'] - 1) * 100)} п. п. "
                         f"Фиксированная прибавка: ${fmt(model['increase'])}.</small>")
+            elif k == "BonusCashZoneModel":
+                multiplier = e["first"]["multiplier"]
+                what = (f"<b>{esc(INCOME_RU[k])}</b> +{fmt((multiplier - 1) * 100)} п. п."
+                        " <small class='note'>Прибавки активных зон Храма складываются в множителе дохода за лопание шара.</small>")
+            elif k == "GiveCashOnPopModel":
+                model = e["first"]
+                if model["cashMultiplier"]:
+                    amount = (f"×{fmt(model['cashMultiplier'])} от дохода за каждый слой без регроу "
+                              "по коэффициенту раунда появления шара")
+                else:
+                    amount = f"${fmt(model['flatCashAmount'])} за срабатывание"
+                what = (f"<b>{esc(name or INCOME_RU[k])}</b> {amount}"
+                        " <small class='note'>Бонус получает владелец башни, даже если шар лопнул напарник. "
+                        "В CHIMPS бонус отключён.</small>")
             elif k == "CashbackZoneModel":
                 model = e["first"]
                 what = (f"<b>{esc(INCOME_RU[k])}</b> +{fmt(model['cashbackZoneMultiplier'] * 100)} п. п."
@@ -379,7 +396,8 @@ def build_coop():
                  "ещё не подтверждена.</p>"
                  + table(["Игроков", "Стандарт: база → на игрока", "Deflation: база → на игрока"], start_rows)
                  + "<p>При делении стартовой суммы игра отбрасывает дробную часть, затем выдаёт по одному "
-                 "дополнительному доллару за каждую единицу остатка в порядке обхода словаря игроков. "
+                 "дополнительному доллару за каждую единицу остатка. В сетевом и локальном коопе первыми получают доллар "
+                 "игроки с наименьшими номерами слотов. "
                  "Double Cash удваивает уже назначенную сумму, если режим разрешает удвоение.</p>"
                  + f"<p>Если в матче действует знание More Cash, оно один раз добавляет ${fmt(more_cash_bonus)} "
                  "к стартовой сумме команды перед делением. Ниже суммы Standard с этим знанием, до Double Cash.</p>"
@@ -387,7 +405,8 @@ def build_coop():
                  + "<p>Когда игра окончательно удаляет игрока, его остаток делится на число оставшихся. "
                  "Эта сумма сразу прибавляется к их балансам без Double Cash и удержания по займу IMF. "
                  "Следующие общие выплаты тоже делятся на оставшихся, с обычными личными модификаторами. "
-                 "При временном обрыве связи доля рассчитывается по прежнему числу игроков, пока симуляция сохраняет их записи. "
+                 "При временном обрыве симуляция может остановиться на последнем шаге, подтверждённом игроком. "
+                 "Общие выплаты, которые успевают пройти до его удаления, используют прежнее число игроков. "
                  f"Ниже пример с остатком ${fmt(departure_balance)} и следующей общей выплатой ${fmt(pop_total)} "
                  "до личных модификаторов. Правило привязано к окончательному удалению из матча.</p>"
                  + table(["Игроков до выхода", "Осталось", "Из остатка на игрока, $", "Из следующей выплаты на игрока, $"],
@@ -406,6 +425,9 @@ def build_coop():
             + card("pop-income", "Деньги за лопание шаров",
                    "<p>Игра выбирает коэффициент по раунду появления шара, даже если его лопнули позже. "
                    "Для обычного поп-дохода она применяет коэффициент, затем делит итог между получателями.</p>"
+                   "<p>Если башня уже уничтожена к моменту лопания, выплата сразу идёт в общий доход. "
+                   "Если башня уничтожена после лопания, начисление, уже накопленное на ней, пропускается "
+                   "при штатном зачислении за этот такт. Возможное восстановление через обработчики удаления ещё не проверено.</p>"
                    "<p>Lead to Gold и Rubber to Gold дают владельцу Alchemist отдельную выплату. "
                    "Игра прибавляет к фиксированной сумме число снятых слоёв, засчитанных в <code>nonRegrowLayers</code>, "
                    "умноженное на коэффициент раунда появления и множитель бонуса. В CHIMPS обе части этой выплаты равны нулю.</p>"
@@ -467,6 +489,8 @@ def build_coop():
                    "<p>Обычная выработка сразу пополняет банк и базу для процентов. При начислении процентов "
                    "игра прибавляет к текущему балансу базу, умноженную на ставку, ограничивает сумму ёмкостью "
                    "банка и сохраняет результат как новую базу. Ручное пополнение входит в базу при её следующем обновлении.</p>"
+                   "<p>За срабатывание банк берёт из модели максимум выплаты и умножает его на (1 + бонус выработки). "
+                   "Доля выплаты при истечении снаряда на этот вклад не влияет.</p>"
                    "<p>Суммы выработки указаны до лимита банка и процентов. В CHIMPS выработка равна нулю. "
                    "При сборе деньги получает владелец фермы.</p>"
                    + table(["Улучшения фермы", "Срабатываний", "За срабатывание, $", "За полный набор, $",

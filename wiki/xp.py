@@ -3,10 +3,54 @@
 Numbers come from the dump: xp.json (GetXpForRound and the map scales), rank-xp.json (RankInfo from the game data
 bundle), the modes' EndRoundModModel and the XP knowledge. The rules around them come from reading the game code
 (GameAssembly.dll 57.4, notes in ../coop-xp-evidence.md) and are written here by hand."""
+from math import isfinite
+
 from wiki.core import DATA, card, esc, fmt, load, page, short_type, t, table
 from wiki.modes import mode_name
 
 ROUNDS = (1, 10, 20, 21, 40, 41, 50, 51, 60, 61, 80, 81, 100, 101, 120, 140)
+MAP_DIFFICULTY_BY_INDEX = dict(enumerate(("Beginner", "Intermediate", "Advanced", "Expert")))
+ROUND_XP_GAME_TYPE_BY_INDEX = {"10": "BossRush", "13": "Rogue"}
+LEGACY_ROUND_XP_GAME_FACTORS = {"BossRush": 0.2, "Rogue": 3.0}
+
+
+def base_round_xp(dump):
+    """Undo the sampled match factors in GetXpForRound (0xB48770) before reusing the curve."""
+    values = dump["heroXpPerRound"]
+    sample = dump.get("sample")
+    if not sample:
+        return values  # legacy dump of the unscaled curve
+    map_difficulty = sample["mapDifficulty"]
+    if str(map_difficulty).lstrip("-").isdigit():
+        map_difficulty = MAP_DIFFICULTY_BY_INDEX.get(int(map_difficulty))
+    game_type = str(sample["gameType"])
+    game_type = ROUND_XP_GAME_TYPE_BY_INDEX.get(game_type, game_type)
+    game_factors = dump.get("gameTypeXpScale", LEGACY_ROUND_XP_GAME_FACTORS)
+    scale = (sample["selectedDifficultyRating"] * dump["trackDifficultyXpScale"].get(map_difficulty, 1)
+             * game_factors.get(game_type, 1))
+    if not isfinite(scale) or scale <= 0:
+        raise ValueError("xp.json sample needs a positive XP factor to recover the base round curve")
+    # The game's raw curve is integer XP. Scaling it in single precision can leave a small residual.
+    return values if scale == 1 else [round(value / scale) for value in values]
+
+
+def match_rating_table(version):
+    """Show observed ratings from the same game version as the XP curve."""
+    rows = []
+    for path in sorted((DATA / "KnowledgeLayout" / "xp-match-samples").glob("*.json")):
+        record = load(path)
+        if record.get("version") != version:
+            continue
+        sample = record["sample"]
+        mode = mode_name(sample["mode"]) if sample.get("mode") else sample["gameType"]
+        rows.append([esc(mode), esc(sample["subGameType"]), esc(sample.get("difficulty") or "–"), esc(sample.get("map") or "–"),
+                     sample["players"], sample["selectedDifficultyRating"]])
+    if not rows:
+        return ""
+    rows.sort(key=lambda row: (row[0], row[2], row[4], row[3], row[1], row[5]))
+    return ("<details><summary>Рейтинги в выгруженных матчах</summary>"
+            + table(["Режим", "Подтип матча", "Сложность", "Карта", "Игроков", "Рейтинг матча"], rows)
+            + "</details>")
 
 
 def end_rounds():
@@ -33,7 +77,7 @@ def freeplay_award(award, round_, end):
 
 def build_xp():
     xp = load(DATA / "KnowledgeLayout" / "xp.json")
-    base, scales = xp["heroXpPerRound"], xp["trackDifficultyXpScale"]
+    base, scales = base_round_xp(xp), xp["trackDifficultyXpScale"]
     ranks = load(DATA / "KnowledgeLayout" / "rank-xp.json")
     need, veteran = ranks["totalXpNeeded"], ranks["xpNeededPerVeteranRank"]
     education = load(DATA / "Knowledge" / "Support" / "MonkeyEducation.json")["mod"]["mutatorMods"]
@@ -58,8 +102,8 @@ def build_xp():
                       + table(["Раунд"] + list(scales), round_rows)
                       + "<p class='note'>Перед коэффициентом карты игра применяет рейтинг сложности матча (selectedDifficultyRating). "
                       "GameModel начинает с рейтинга 1. Модификатор SelectedDifficultyRating умножает текущий рейтинг "
-                      "и затем прибавляет поправку. Итоговых значений по режимам в выгрузке нет. "
-                      "Режим Rogue Legends даёт ×3.</p>", section="Опыт")
+                      "и затем прибавляет поправку. Режим Rogue Legends даёт ×3.</p>"
+                      + match_rating_table(xp.get("version")), section="Опыт")
 
     bosses_card = card("bosses", "Опыт за боссов",
                        "<p>Победа над боссом не даёт отдельного опыта аккаунта или башен. "
@@ -128,7 +172,7 @@ def build_xp():
     dart_cost = base_models["DartMonkey"]["cost"]
     dart_paragon = load(DATA / "Upgrades" / "DartMonkey Paragon.json")
     coop_card = card("coop", "Опыт в коопе",
-                     "<p><b>Опыт аккаунта</b> каждый игрок получает полностью, без деления на число игроков. "
+                     "<p>В сетевом коопе <b>опыт аккаунта</b> каждый игрок получает полностью, без деления на число игроков. "
                      "Профиль сохраняет дробную часть. Например, на раунде 101 во фриплее Hard Standard "
                      f"на карте Intermediate с рейтингом 1 каждый игрок получает около {fmt(intermediate_award)} XP.</p>"
                      "<p><b>Опыт башен</b> для каждой башни равен опыту раунда, умноженному на долю её стоимости "
@@ -145,10 +189,13 @@ def build_xp():
                      "Если общая учитываемая стоимость равна нулю, игроки всё равно получают опыт аккаунта, а башням опыт не начисляется. "
                      "После окончательного удаления игрока из матча игра перестаёт начислять ему XP за раунды. "
                      "Переданные другим игрокам башни дальше копят опыт новым владельцам.</p>"
-                     "<p>При временном обрыве связи симуляция продолжает считать XP за завершённые раунды для игрока, "
-                     "пока его запись остаётся в матче. При пересинхронизации снимок карты переносит баланс игрока. "
+                     "<p>При обрыве связи симуляция может остановиться на последнем подтверждённом шаге. "
+                     "Если раунд всё же завершился до удаления игрока, симуляция включает его в расчёт XP. "
+                     "Снимок для пересинхронизации переносит баланс игрока. "
                      "В сохранённых данных игрока нет накопленного XP. Загрузка снимка возобновляет игру с раунда "
                      "после последнего завершённого и сама не начисляет XP за пропущенные раунды.</p>"
+                     "<p>В локальном коопе на одном устройстве игра записывает в общий профиль одну награду XP аккаунта за раунд. "
+                     "Опыт башен всех локальных игроков складывается по типу башни и записывается в тот же профиль.</p>"
                      "<p>В обычном расчёте по стоимости есть отдельное правило Monkeyopolis: "
                      "игра прибавляет к весу деревни стоимость каждой поглощённой фермы, усечённую до целого. "
                      "Поглощаются подходящие фермы того же владельца. После удаления фермы её вес участвует "
@@ -185,8 +232,10 @@ def build_xp():
                      "и Elite Military Training в моделях этих башен при обоих активных знаниях.</p>"
                      + table(["Игрок", "Тип башни", "Уплаченная цена, $", "XP без знаний", "XP с указанными знаниями"],
                              tower_rows)
-                     + "<p class='note'>Перенос стоимости поглощённых башен в XP-вес парагона пока не подтверждён. "
-                     "Приведённое правило исключения относится к самим уничтоженным башням.</p>", section="Опыт")
+                     + "<p class='note'>При создании парагона стоимость поглощённых башен переводится в очки его степени. "
+                     "В обычном режиме расчёт XP использует отдельное поле стоимости башни, в которое покупка "
+                     "парагона добавляет цену улучшения. Эти поля также хранятся отдельно в сохранении. "
+                     "Влияние косвенных обработчиков на итоговый XP-вес ещё не проверено в матче.</p>", section="Опыт")
 
     gate_card = card("none", "Где опыта нет",
                      "<ul><li>Песочница, редактор карт и редактор игр.</li>"
