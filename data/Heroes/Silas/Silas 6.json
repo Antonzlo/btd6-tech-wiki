@@ -230,6 +230,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -1244,6 +1245,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1510,6 +1512,7 @@
                 "bloonTag": "Moabs",
                 "extraAmount": 29,
                 "destroyProjectileIfPierceNotEnough": true,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": ""
               },
@@ -2650,6 +2653,8 @@
       "bloonTag": "",
       "bloonTags": [],
       "inclusive": false,
+      "restrictToConeAngle": 0.0,
+      "followAirUnit": false,
       "name": "SlowBloonsZoneModel_silasSlowAuraNormal"
     },
     {

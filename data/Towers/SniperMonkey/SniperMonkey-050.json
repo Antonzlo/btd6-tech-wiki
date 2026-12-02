@@ -206,6 +206,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -571,7 +572,7 @@
                   },
                   "id": "Shrapnel",
                   "maxPierce": 0.0,
-                  "pierce": 5.0,
+                  "pierce": 3.0,
                   "scale": 1.0,
                   "ignoreBlockers": false,
                   "usePointCollisionWithBloons": false,
@@ -681,7 +682,7 @@
                   "saveId": null,
                   "displayModel": null,
                   "cantCreateSubProjectiles": false,
-                  "CappedPierce": 5.0,
+                  "CappedPierce": 3.0,
                   "name": "ProjectileModel_Shrapnel"
                 },
                 "emission": {
@@ -900,6 +901,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -918,6 +920,7 @@
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetEliteTargettingModel, Assembly-CSharp",
           "isSelectable": true,
           "percentageThroughMap": 0.75,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -928,24 +931,28 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -989,7 +996,7 @@
           "damageMultiplier": 2.0,
           "overrideDamageType": true,
           "newImmuneBloonProperties": 0,
-          "amtOfAttacksBeforeExpire": 6,
+          "amtOfAttacksBeforeExpire": 24,
           "abilityDuration": -1.0,
           "abilityDurationFrames": 0,
           "appliesToSelf": true,
@@ -1889,6 +1896,7 @@
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetEliteTargettingModel, Assembly-CSharp",
         "isSelectable": true,
         "percentageThroughMap": 0.75,
+        "cantPrioritiseCamoOverride": false,
         "isOnSubTower": false,
         "name": ""
       },

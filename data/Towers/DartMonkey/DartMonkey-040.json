@@ -198,6 +198,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -594,7 +595,7 @@
           "fireWithoutTarget": false,
           "fireBetweenRounds": false,
           "behaviors": null,
-          "rate": 0.2386875,
+          "rate": 0.477375,
           "rateFrames": 0,
           "useAttackPosition": false,
           "startInCooldown": false,
@@ -604,7 +605,7 @@
           "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
-          "Rate": 0.2386875,
+          "Rate": 0.477375,
           "UseThrowMarker": true,
           "name": "WeaponModel_Weapon"
         }
@@ -618,6 +619,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -635,24 +637,28 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }

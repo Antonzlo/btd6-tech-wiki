@@ -203,6 +203,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -919,6 +920,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1117,6 +1119,7 @@
                 "speedMultiplier": 1.0,
                 "tagFilter": [],
                 "tagInclusive": false,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": ""
@@ -1180,6 +1183,7 @@
                 "bloonTag": "Ceramic",
                 "extraAmount": 1,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": "CollideExtraPierceReductionModel_Ceramic"
               },
@@ -1262,6 +1266,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {

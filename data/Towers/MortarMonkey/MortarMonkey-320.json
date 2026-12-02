@@ -60,6 +60,12 @@
       "mod": "VeteranMonkeyTraining",
       "target": "",
       "name": "MortarMonkeyUpgrades"
+    },
+    {
+      "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
+      "mod": "ComortaratedStrike",
+      "target": "",
+      "name": "MortarMonkeyUpgrades"
     }
   ],
   "ignoreTowerForSelection": false,
@@ -145,6 +151,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -614,6 +621,7 @@
                       "multiplier": 0.0,
                       "chance": 0.0,
                       "dontRemoveOnBloonDegrade": false,
+                      "checkFilterBeforeApplying": false,
                       "Lifespan": 0.5,
                       "Multiplier": 0.0,
                       "overlayType": "Stun",
@@ -1089,6 +1097,7 @@
           "alwaysShowTarget": false,
           "projectileToExpireOnTargetChangeModel": null,
           "useTerrainHeight": true,
+          "hidePrevious": false,
           "isOnSubTower": false,
           "name": ""
         },

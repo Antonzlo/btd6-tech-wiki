@@ -169,6 +169,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -703,6 +704,7 @@
                 "multiplier": 0.0,
                 "chance": 0.0,
                 "dontRemoveOnBloonDegrade": false,
+                "checkFilterBeforeApplying": false,
                 "Lifespan": 5.0,
                 "Multiplier": 0.0,
                 "overlayType": "Pin",
@@ -797,6 +799,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -974,6 +977,7 @@
                 "multiplier": 0.0,
                 "chance": 0.0,
                 "dontRemoveOnBloonDegrade": false,
+                "checkFilterBeforeApplying": false,
                 "Lifespan": 5.0,
                 "Multiplier": 0.0,
                 "overlayType": "Pin",
@@ -1068,6 +1072,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1245,6 +1250,7 @@
                 "multiplier": 0.0,
                 "chance": 0.0,
                 "dontRemoveOnBloonDegrade": false,
+                "checkFilterBeforeApplying": false,
                 "Lifespan": 5.0,
                 "Multiplier": 0.0,
                 "overlayType": "Pin",
@@ -1339,6 +1345,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1931,6 +1938,7 @@
                           "useAirUnitHeight": false,
                           "isTransformedTower": false,
                           "cantBeStunned": false,
+                          "cantBeFrozen": false,
                           "_powerProTowerModel": null,
                           "frontierId": -1,
                           "towerSize": 0,
@@ -2950,6 +2958,7 @@
                                   "alwaysShowTarget": false,
                                   "projectileToExpireOnTargetChangeModel": null,
                                   "useTerrainHeight": false,
+                                  "hidePrevious": false,
                                   "isOnSubTower": true,
                                   "name": ""
                                 },
@@ -3199,6 +3208,7 @@
                                           "useAirUnitHeight": false,
                                           "isTransformedTower": false,
                                           "cantBeStunned": false,
+                                          "cantBeFrozen": false,
                                           "_powerProTowerModel": null,
                                           "frontierId": -1,
                                           "towerSize": 0,
@@ -3258,6 +3268,8 @@
                                               "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel, Assembly-CSharp",
                                               "expireOnRoundComplete": false,
                                               "expireOnDefeatScreen": false,
+                                              "buffLocsName": "",
+                                              "buffIconName": "",
                                               "lifespan": 19.0,
                                               "lifespanFrames": 0,
                                               "rounds": 0,
@@ -3980,6 +3992,7 @@
                                                   "additionalRotation": 0,
                                                   "rotateTower": false,
                                                   "useMainAttackRotation": false,
+                                                  "ignoreMainAttackIfPaused": false,
                                                   "name": ""
                                                 },
                                                 {
@@ -4436,6 +4449,7 @@
                                   "additionalRotation": 0,
                                   "rotateTower": false,
                                   "useMainAttackRotation": false,
+                                  "ignoreMainAttackIfPaused": false,
                                   "name": ""
                                 }
                               ],
@@ -4667,6 +4681,7 @@
                           "useAirUnitHeight": false,
                           "isTransformedTower": false,
                           "cantBeStunned": false,
+                          "cantBeFrozen": false,
                           "_powerProTowerModel": null,
                           "frontierId": -1,
                           "towerSize": 0,
@@ -5447,6 +5462,7 @@
                                   "additionalRotation": 0,
                                   "rotateTower": false,
                                   "useMainAttackRotation": false,
+                                  "ignoreMainAttackIfPaused": false,
                                   "name": ""
                                 },
                                 {
@@ -5464,24 +5480,28 @@
                                 {
                                   "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel, Assembly-CSharp",
                                   "isSelectable": true,
+                                  "cantPrioritiseCamoOverride": false,
                                   "isOnSubTower": true,
                                   "name": ""
                                 },
                                 {
                                   "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel, Assembly-CSharp",
                                   "isSelectable": true,
+                                  "cantPrioritiseCamoOverride": false,
                                   "isOnSubTower": true,
                                   "name": ""
                                 },
                                 {
                                   "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel, Assembly-CSharp",
                                   "isSelectable": true,
+                                  "cantPrioritiseCamoOverride": false,
                                   "isOnSubTower": true,
                                   "name": ""
                                 },
                                 {
                                   "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
                                   "isSelectable": true,
+                                  "cantPrioritiseCamoOverride": false,
                                   "isOnSubTower": true,
                                   "name": ""
                                 },
@@ -5731,6 +5751,7 @@
                                           "useAirUnitHeight": false,
                                           "isTransformedTower": false,
                                           "cantBeStunned": false,
+                                          "cantBeFrozen": false,
                                           "_powerProTowerModel": null,
                                           "frontierId": -1,
                                           "towerSize": 0,
@@ -5790,6 +5811,8 @@
                                               "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel, Assembly-CSharp",
                                               "expireOnRoundComplete": false,
                                               "expireOnDefeatScreen": false,
+                                              "buffLocsName": "",
+                                              "buffIconName": "",
                                               "lifespan": 19.0,
                                               "lifespanFrames": 0,
                                               "rounds": 0,
@@ -6512,6 +6535,7 @@
                                                   "additionalRotation": 0,
                                                   "rotateTower": false,
                                                   "useMainAttackRotation": false,
+                                                  "ignoreMainAttackIfPaused": false,
                                                   "name": ""
                                                 },
                                                 {
@@ -6968,6 +6992,7 @@
                                   "additionalRotation": 0,
                                   "rotateTower": false,
                                   "useMainAttackRotation": false,
+                                  "ignoreMainAttackIfPaused": false,
                                   "name": ""
                                 }
                               ],
@@ -7199,6 +7224,7 @@
                           "useAirUnitHeight": false,
                           "isTransformedTower": false,
                           "cantBeStunned": false,
+                          "cantBeFrozen": false,
                           "_powerProTowerModel": null,
                           "frontierId": -1,
                           "towerSize": 0,
@@ -7887,6 +7913,7 @@
                                         "bloonTag": "",
                                         "extraAmount": 1,
                                         "destroyProjectileIfPierceNotEnough": true,
+                                        "bloonTags": null,
                                         "collisionPass": -1,
                                         "name": ""
                                       },
@@ -8326,6 +8353,7 @@
                                   "additionalRotation": 0,
                                   "rotateTower": false,
                                   "useMainAttackRotation": false,
+                                  "ignoreMainAttackIfPaused": false,
                                   "name": ""
                                 },
                                 {
@@ -8610,6 +8638,7 @@
                                           "useAirUnitHeight": false,
                                           "isTransformedTower": false,
                                           "cantBeStunned": false,
+                                          "cantBeFrozen": false,
                                           "_powerProTowerModel": null,
                                           "frontierId": -1,
                                           "towerSize": 0,
@@ -8669,6 +8698,8 @@
                                               "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel, Assembly-CSharp",
                                               "expireOnRoundComplete": false,
                                               "expireOnDefeatScreen": false,
+                                              "buffLocsName": "",
+                                              "buffIconName": "",
                                               "lifespan": 19.0,
                                               "lifespanFrames": 0,
                                               "rounds": 0,
@@ -9391,6 +9422,7 @@
                                                   "additionalRotation": 0,
                                                   "rotateTower": false,
                                                   "useMainAttackRotation": false,
+                                                  "ignoreMainAttackIfPaused": false,
                                                   "name": ""
                                                 },
                                                 {
@@ -9847,6 +9879,7 @@
                                   "additionalRotation": 0,
                                   "rotateTower": false,
                                   "useMainAttackRotation": false,
+                                  "ignoreMainAttackIfPaused": false,
                                   "name": ""
                                 }
                               ],
@@ -9948,6 +9981,7 @@
                   "additionalRotation": 0,
                   "rotateTower": true,
                   "useMainAttackRotation": false,
+                  "ignoreMainAttackIfPaused": false,
                   "name": ""
                 }
               ],

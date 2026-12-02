@@ -3,11 +3,11 @@
   "buffName": "BuffIconRosaliaFlightBoost",
   "iconName": "BuffIconRosaliaFlightBoost",
   "stackable": false,
-  "maxStackSize": 1,
+  "maxStackSize": 0,
   "globalRange": false,
-  "onlyShowBuffIfMutated": true,
+  "onlyShowBuffIfMutated": false,
   "dontShowX": false,
-  "_fullName": "BuffIconRosaliaFlightBoostBuffIconRosaliaFlightBoost",
+  "_fullName": null,
   "FullName": "BuffIconRosaliaFlightBoostBuffIconRosaliaFlightBoost",
-  "name": "BuffIndicatorModel_RosaliaFlightBoost-RosaliaFlightBoost"
+  "name": "BuffIndicatorModel_BuffIconRosaliaFlightBoost-BuffIconRosaliaFlightBoost"
 }

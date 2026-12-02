@@ -21,8 +21,10 @@ python3 -I dev.py            # preview at http://127.0.0.1:8765/, rebuilds with 
 1. In game, Mod Helper settings, press **Export Game Data**. The export lands in
    `<Proton prefix>/drive_c/users/steamuser/AppData/LocalLow/Ninja Kiwi/BloonsTD6/`.
 2. Copy `Bosses Bloons Mods IncomeSets Buffs Knowledge Powers Upgrades Maps GeraldoItems paragonDegreeData.json textTable.json`,
-   the 26 main tower folders from `Towers/`, and `Rounds/DefaultRoundSet`, `Rounds/AlternateRoundSet` into `data/`.
-   For each hero (towerSet 16 with 20 levels) copy `<Hero>.json` and `<Hero> 2.json` … `<Hero> 20.json` into `data/Heroes/<Hero>/`.
+   the main tower folders from `Towers/` (27 as of 58.0), and the whole `Rounds/` folder into `data/`.
+   For each hero (towerSet 16 with 20 levels) copy `<Hero>.json` and `<Hero> 2.json` … `<Hero> 20.json` into `data/Heroes/<Hero>/`
+   (skin files such as `MasquedMacaque*.json` stay out). The export folder keeps files of removed models: drop those
+   whose date is older than the export.
 3. For English game text, switch the game to English, export again, and copy `textTable.json` to
    `data/textTable.en.json`.
 4. Game facts the export lacks, with the `KnowledgeDumper` mod (`../btd6-knowledge-dumper`): in the main menu press
@@ -42,7 +44,7 @@ python3 -I dev.py            # preview at http://127.0.0.1:8765/, rebuilds with 
    show "–" for what is missing.
 6. Icons: press F7 in game with the dumper (main menu, mode select, inside a game: each screen adds the sprites
    it has loaded), then `sh tools/game_icons.sh` writes `data/icons/web/`. UI icon names are in `tools/ui_sprites.txt`.
-   `sh tools/compose_icons.sh` makes the ban icons.
+   `sh tools/compose_icons.sh` makes the ban icons, `python3 -I tools/social_art.py` the social preview art.
 7. `sh tools/diff_build.sh` lists the pages that differ from the last commit's build. Commit and push: the
    workflow publishes the site.
 

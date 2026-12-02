@@ -1,6 +1,5 @@
 {
   "$type": "Il2CppAssets.Scripts.Models.Bloons.BloonModel, Assembly-CSharp",
-  "bloonProperties": 9,
   "id": "GoldenLeadPurple",
   "baseId": "GoldenLeadPurple",
   "display": {
@@ -159,6 +158,7 @@
   "mods": null,
   "damageDisplayStates": [],
   "collisionGroup": null,
+  "bloonProperties": 9,
   "depletionEffects": [
     {
       "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",

@@ -179,6 +179,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "PortableLakePro",
@@ -719,6 +720,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "PortableLakePro",
@@ -1445,6 +1447,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "PortableLakePro",
@@ -2269,6 +2272,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "PortableLakePro",
@@ -2936,6 +2940,7 @@
             {
               "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.FollowTouchSettingModel, Assembly-CSharp",
               "isSelectable": true,
+              "stayInTowerRange": false,
               "isOnSubTower": false,
               "name": ""
             },
@@ -2947,6 +2952,7 @@
                 "guidRef": "3008bec461557b24a9556e9e8c4673a5",
                 "AssetGUID": "3008bec461557b24a9556e9e8c4673a5"
               },
+              "lockToInsideTowerRange": false,
               "isOnSubTower": false,
               "name": ""
             },
@@ -2959,10 +2965,16 @@
               "minimumPointDistanceSquared": 0.0,
               "dotSpacing": 12.0,
               "dotOffset": 18.0,
+              "lockToInsideTowerRange": false,
               "display": {
                 "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
                 "guidRef": "3008bec461557b24a9556e9e8c4673a5",
                 "AssetGUID": "3008bec461557b24a9556e9e8c4673a5"
+              },
+              "displayInvalid": {
+                "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                "guidRef": null,
+                "AssetGUID": null
               },
               "lineDisplay": {
                 "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -2982,6 +2994,7 @@
               "additionalRotation": 0,
               "rotateTower": true,
               "useMainAttackRotation": false,
+              "ignoreMainAttackIfPaused": false,
               "name": ""
             },
             {
@@ -3000,6 +3013,7 @@
               "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.PursuitSettingModel, Assembly-CSharp",
               "isSelectable": true,
               "pursuitDistance": 30.0,
+              "stayInTowerRange": false,
               "isOnSubTower": false,
               "name": ""
             }
@@ -3368,6 +3382,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "PortableLakePro",
@@ -3975,6 +3990,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "PortableLakePro",
@@ -4745,6 +4761,7 @@
               "additionalRotation": 0,
               "rotateTower": false,
               "useMainAttackRotation": false,
+              "ignoreMainAttackIfPaused": false,
               "name": ""
             },
             {
@@ -5147,6 +5164,7 @@
               "additionalRotation": 0,
               "rotateTower": false,
               "useMainAttackRotation": false,
+              "ignoreMainAttackIfPaused": false,
               "name": ""
             },
             {
@@ -5413,6 +5431,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "PortableLakePro",
@@ -6494,6 +6513,7 @@
               "additionalRotation": 0,
               "rotateTower": false,
               "useMainAttackRotation": false,
+              "ignoreMainAttackIfPaused": false,
               "name": ""
             },
             {
@@ -6896,6 +6916,7 @@
               "additionalRotation": 0,
               "rotateTower": false,
               "useMainAttackRotation": false,
+              "ignoreMainAttackIfPaused": false,
               "name": ""
             },
             {
@@ -7298,6 +7319,7 @@
               "additionalRotation": 0,
               "rotateTower": false,
               "useMainAttackRotation": false,
+              "ignoreMainAttackIfPaused": false,
               "name": ""
             },
             {
@@ -7700,6 +7722,7 @@
               "additionalRotation": 0,
               "rotateTower": false,
               "useMainAttackRotation": false,
+              "ignoreMainAttackIfPaused": false,
               "name": ""
             },
             {
@@ -8102,6 +8125,7 @@
               "additionalRotation": 0,
               "rotateTower": false,
               "useMainAttackRotation": false,
+              "ignoreMainAttackIfPaused": false,
               "name": ""
             },
             {
@@ -8504,6 +8528,7 @@
               "additionalRotation": 0,
               "rotateTower": false,
               "useMainAttackRotation": false,
+              "ignoreMainAttackIfPaused": false,
               "name": ""
             },
             {
@@ -8906,6 +8931,7 @@
               "additionalRotation": 0,
               "rotateTower": false,
               "useMainAttackRotation": false,
+              "ignoreMainAttackIfPaused": false,
               "name": ""
             },
             {
@@ -9308,6 +9334,7 @@
               "additionalRotation": 0,
               "rotateTower": false,
               "useMainAttackRotation": false,
+              "ignoreMainAttackIfPaused": false,
               "name": ""
             },
             {
@@ -9546,6 +9573,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "PortableLakePro",
@@ -10117,6 +10145,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "PortableLakePro",
@@ -10501,6 +10530,7 @@
                     "multiplier": 0.6,
                     "chance": 0.0,
                     "dontRemoveOnBloonDegrade": false,
+                    "checkFilterBeforeApplying": false,
                     "Lifespan": 5.0,
                     "Multiplier": 0.6,
                     "overlayType": "SlowMud",
@@ -10941,6 +10971,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "PortableLakePro",
@@ -11311,6 +11342,7 @@
                     "multiplier": 0.6,
                     "chance": 0.0,
                     "dontRemoveOnBloonDegrade": false,
+                    "checkFilterBeforeApplying": false,
                     "Lifespan": 5.0,
                     "Multiplier": 0.6,
                     "overlayType": "SlowMud",
@@ -11905,6 +11937,7 @@
     "useAirUnitHeight": false,
     "isTransformedTower": false,
     "cantBeStunned": false,
+    "cantBeFrozen": false,
     "_powerProTowerModel": {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
       "powerId": "PortableLakePro",

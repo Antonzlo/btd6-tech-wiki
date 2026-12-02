@@ -1,6 +1,5 @@
 {
   "$type": "Il2CppAssets.Scripts.Models.Bloons.BloonModel, Assembly-CSharp",
-  "bloonProperties": 0,
   "id": "Lych4",
   "baseId": "Lych",
   "display": {
@@ -472,6 +471,7 @@
     ],
     "name": ""
   },
+  "bloonProperties": 0,
   "depletionEffects": [],
   "isMoab": true,
   "isBoss": true,

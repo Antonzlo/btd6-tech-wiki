@@ -198,6 +198,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -414,7 +415,7 @@
             "sliceSize": 0.0,
             "count": 1,
             "behaviors": null,
-            "name": ""
+            "name": "ArcEmissionModel_DefaultEmmision"
           },
           "ejectX": -1.99,
           "ejectY": 12.7,
@@ -482,6 +483,7 @@
                 "speedMultiplier": 1.0,
                 "tagFilter": [],
                 "tagInclusive": false,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": ""
@@ -586,29 +588,34 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -790,6 +797,7 @@
                         "lifespanFrames": 0,
                         "chance": 0.0,
                         "dontRemoveOnBloonDegrade": false,
+                        "checkFilterBeforeApplying": false,
                         "Lifespan": 30.0,
                         "Multiplier": 0.5,
                         "overlayType": "",
@@ -1015,6 +1023,9 @@
               "path2MaxTier": 5,
               "path3MinTier": 0,
               "path3MaxTier": 2,
+              "forTowerIds": "",
+              "towerIds": null,
+              "TowerIds": [],
               "name": ""
             }
           ],
@@ -1030,6 +1041,7 @@
           "mutatorId": "DamageSupport",
           "isUnique": true,
           "range": 9999999.0,
+          "useTowerRange": false,
           "maxNumTowersModified": 9999999.0,
           "canAffectThisTower": true,
           "oneShotInRange": false,
@@ -1065,6 +1077,9 @@
               "path2MaxTier": 5,
               "path3MinTier": 0,
               "path3MaxTier": 2,
+              "forTowerIds": "",
+              "towerIds": null,
+              "TowerIds": [],
               "name": ""
             }
           ],

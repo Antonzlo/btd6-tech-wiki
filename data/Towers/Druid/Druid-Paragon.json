@@ -193,6 +193,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -822,6 +823,7 @@
         "filterInvisible": false,
         "onlyAffectOnscreen": true,
         "mutatorId": "SpiritOfTheForestFar",
+        "restrictToConeAngle": 0.0,
         "name": "DamageOverTimeZoneModel_FarSpiritOfTheForest"
       },
       "damageOverTimeZoneModelMiddle": {
@@ -891,6 +893,7 @@
         "filterInvisible": false,
         "onlyAffectOnscreen": true,
         "mutatorId": "SpiritOfTheForestMedium",
+        "restrictToConeAngle": 0.0,
         "name": "DamageOverTimeZoneModel_Medium"
       },
       "damageOverTimeZoneModelClose": {
@@ -960,6 +963,7 @@
         "filterInvisible": false,
         "onlyAffectOnscreen": true,
         "mutatorId": "SpiritOfTheForestClose",
+        "restrictToConeAngle": 0.0,
         "name": "DamageOverTimeZoneModel_CloseSpiritOfTheForest"
       },
       "middleRange": 100.0,
@@ -1315,6 +1319,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1412,7 +1417,7 @@
         "globalRange": false,
         "onlyShowBuffIfMutated": false,
         "dontShowX": false,
-        "_fullName": "BuffIconRootOfAllNatureBuffIconRootOfAllNature",
+        "_fullName": null,
         "FullName": "BuffIconRootOfAllNatureBuffIconRootOfAllNature",
         "name": "BuffIndicatorModel_BuffIconRootOfAllNature-BuffIconRootOfAllNature"
       },
@@ -1742,6 +1747,7 @@
                   "useAirUnitHeight": false,
                   "isTransformedTower": false,
                   "cantBeStunned": false,
+                  "cantBeFrozen": false,
                   "_powerProTowerModel": null,
                   "frontierId": -1,
                   "towerSize": 0,
@@ -1801,6 +1807,8 @@
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel, Assembly-CSharp",
                       "expireOnRoundComplete": false,
                       "expireOnDefeatScreen": false,
+                      "buffLocsName": null,
+                      "buffIconName": null,
                       "lifespan": 60.0,
                       "lifespanFrames": 0,
                       "rounds": 0,
@@ -2032,6 +2040,7 @@
                                 "bloonTag": "Moab",
                                 "extraAmount": 4,
                                 "destroyProjectileIfPierceNotEnough": false,
+                                "bloonTags": null,
                                 "collisionPass": -1,
                                 "name": ""
                               },
@@ -2040,6 +2049,7 @@
                                 "bloonTag": "Bfb",
                                 "extraAmount": 7,
                                 "destroyProjectileIfPierceNotEnough": false,
+                                "bloonTags": null,
                                 "collisionPass": -1,
                                 "name": ""
                               },
@@ -2048,6 +2058,7 @@
                                 "bloonTag": "Ddt",
                                 "extraAmount": 5,
                                 "destroyProjectileIfPierceNotEnough": false,
+                                "bloonTags": null,
                                 "collisionPass": -1,
                                 "name": ""
                               },
@@ -2056,6 +2067,7 @@
                                 "bloonTag": "Zomg",
                                 "extraAmount": 19,
                                 "destroyProjectileIfPierceNotEnough": false,
+                                "bloonTags": null,
                                 "collisionPass": -1,
                                 "name": ""
                               },
@@ -2071,6 +2083,7 @@
                                 "speedMultiplier": 2.0,
                                 "tagFilter": [],
                                 "tagInclusive": false,
+                                "constantSpeed": 0.0,
                                 "overlayType": "",
                                 "collisionPass": 0,
                                 "name": ""
@@ -2204,6 +2217,7 @@
                           "additionalRotation": 0,
                           "rotateTower": false,
                           "useMainAttackRotation": false,
+                          "ignoreMainAttackIfPaused": false,
                           "name": ""
                         },
                         {
@@ -2627,6 +2641,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         }
       ],
@@ -3064,6 +3079,7 @@
                 "bloonTag": "Moab",
                 "extraAmount": 4,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": ""
               },
@@ -3072,6 +3088,7 @@
                 "bloonTag": "Bfb",
                 "extraAmount": 7,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": ""
               },
@@ -3080,6 +3097,7 @@
                 "bloonTag": "Ddt",
                 "extraAmount": 5,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": ""
               },
@@ -3088,6 +3106,7 @@
                 "bloonTag": "Zomg",
                 "extraAmount": 19,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": ""
               },
@@ -3103,6 +3122,7 @@
                 "speedMultiplier": 2.0,
                 "tagFilter": [],
                 "tagInclusive": false,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": ""
@@ -3248,7 +3268,7 @@
             "globalRange": false,
             "onlyShowBuffIfMutated": true,
             "dontShowX": false,
-            "_fullName": "BuffIconRootOfAllNatureBananaFarmBuffIconRootOfAllNatureBananaFarm",
+            "_fullName": null,
             "FullName": "BuffIconRootOfAllNatureBananaFarmBuffIconRootOfAllNatureBananaFarm",
             "name": "BuffIndicatorModel_BuffIconRootOfAllNatureBananaFarm-BuffIconRootOfAllNatureBananaFarm"
           },

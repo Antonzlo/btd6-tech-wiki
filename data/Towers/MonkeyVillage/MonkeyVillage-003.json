@@ -170,6 +170,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -464,6 +465,7 @@
       "upgradeId": "",
       "dontAffectOthersInCoop": false,
       "isGlobal": false,
+      "filters": null,
       "buffLocsName": "MonkeyBusinessBuff",
       "buffIconName": "BuffIconVillagexx1",
       "maxStackSize": 1,
@@ -484,6 +486,7 @@
       "upgradeId": "",
       "dontAffectOthersInCoop": false,
       "isGlobal": false,
+      "filters": null,
       "buffLocsName": "MonkeyCommerceBuff",
       "buffIconName": "BuffIconVillagexx2",
       "maxStackSize": 3,
@@ -496,7 +499,8 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.CashIncreaseModel, Assembly-CSharp",
           "increase": 0.0,
-          "multiplier": 1.5,
+          "multiplier": 0.5,
+          "allowDoubleCash": true,
           "name": "CashIncreaseModel_CashUpBehavior"
         }
       ],
@@ -517,7 +521,8 @@
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.CashIncreaseModel, Assembly-CSharp",
       "increase": 0.0,
-      "multiplier": 1.5,
+      "multiplier": 0.5,
+      "allowDoubleCash": true,
       "name": "CashIncreaseModel_CashUpBehavior"
     },
     {

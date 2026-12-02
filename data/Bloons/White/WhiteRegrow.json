@@ -1,6 +1,5 @@
 {
   "$type": "Il2CppAssets.Scripts.Models.Bloons.BloonModel, Assembly-CSharp",
-  "bloonProperties": 4,
   "id": "WhiteRegrow",
   "baseId": "White",
   "display": {
@@ -126,6 +125,7 @@
   ],
   "damageDisplayStates": [],
   "collisionGroup": null,
+  "bloonProperties": 4,
   "depletionEffects": [],
   "isMoab": false,
   "isBoss": false,

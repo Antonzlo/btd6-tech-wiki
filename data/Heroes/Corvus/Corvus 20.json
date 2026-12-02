@@ -242,6 +242,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -1614,6 +1615,7 @@
         "useAirUnitHeight": false,
         "isTransformedTower": false,
         "cantBeStunned": false,
+        "cantBeFrozen": false,
         "_powerProTowerModel": null,
         "frontierId": -1,
         "towerSize": 0,
@@ -3614,6 +3616,7 @@
             "multiplier": 0.75,
             "chance": 0.0,
             "dontRemoveOnBloonDegrade": false,
+            "checkFilterBeforeApplying": false,
             "Lifespan": 9999999.0,
             "Multiplier": 0.75,
             "overlayType": "",
@@ -3656,6 +3659,7 @@
             "bloonTag": "Moabs",
             "extraAmount": 4,
             "destroyProjectileIfPierceNotEnough": false,
+            "bloonTags": null,
             "collisionPass": -1,
             "name": "CollideExtraPierceReductionModel_Moabs"
           },
@@ -4749,6 +4753,7 @@
             "additionalRotation": 0,
             "rotateTower": false,
             "useMainAttackRotation": false,
+            "ignoreMainAttackIfPaused": false,
             "name": ""
           },
           {
@@ -5661,6 +5666,7 @@
         "useAirUnitHeight": false,
         "isTransformedTower": false,
         "cantBeStunned": false,
+        "cantBeFrozen": false,
         "_powerProTowerModel": null,
         "frontierId": -1,
         "towerSize": 0,
@@ -7811,6 +7817,7 @@
                   "additionalRotation": 0,
                   "rotateTower": true,
                   "useMainAttackRotation": false,
+                  "ignoreMainAttackIfPaused": false,
                   "name": ""
                 },
                 {
@@ -8217,6 +8224,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -8556,6 +8564,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {

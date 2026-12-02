@@ -184,6 +184,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -253,7 +254,7 @@
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.ToggleFocusStanceModel, Assembly-CSharp",
-      "rangeMultiplier": 1.35,
+      "rangeMultiplier": 1.25,
       "rateMultiplier": 1.25,
       "projectilelifespanMultiplier": 1.1,
       "cooldown": 0.0,
@@ -533,7 +534,7 @@
             },
             "id": "Projectile",
             "maxPierce": 1.0,
-            "pierce": 6.0,
+            "pierce": 5.0,
             "scale": 1.0,
             "ignoreBlockers": true,
             "usePointCollisionWithBloons": false,
@@ -659,7 +660,7 @@
                   },
                   "id": "Explosion",
                   "maxPierce": -1.0,
-                  "pierce": 6.0,
+                  "pierce": 5.0,
                   "scale": 1.0,
                   "ignoreBlockers": false,
                   "usePointCollisionWithBloons": false,
@@ -766,7 +767,7 @@
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.GalvanizedModel, Assembly-CSharp",
-                      "duration": 2.0,
+                      "duration": 3.0,
                       "radius": 30.0,
                       "turnStrength": 0.3,
                       "maxAngle": 160.0,
@@ -778,9 +779,10 @@
                         "Sharp",
                         "Shatter"
                       ],
+                      "emitCooldown": 1.0,
                       "overlayStageTwo": "Galvanised2",
                       "overlayStageThree": "Galvanised3",
-                      "stunDuration": 3.0,
+                      "stunDuration": 2.0,
                       "stunSpeedMultiplier": 0.0,
                       "stunDamage": 100.0,
                       "projectile": {
@@ -792,7 +794,7 @@
                         },
                         "id": "GalvanizedProjectile",
                         "maxPierce": -1.0,
-                        "pierce": 6.0,
+                        "pierce": 5.0,
                         "scale": 1.0,
                         "ignoreBlockers": true,
                         "usePointCollisionWithBloons": false,
@@ -1041,7 +1043,7 @@
                         "saveId": null,
                         "displayModel": null,
                         "cantCreateSubProjectiles": false,
-                        "CappedPierce": 6.0,
+                        "CappedPierce": 5.0,
                         "name": "ProjectileModel_GalvanizedProjectile"
                       },
                       "emission": {
@@ -1074,7 +1076,7 @@
                         "name": ""
                       },
                       "lifespanFrames": 0,
-                      "Lifespan": 2.0,
+                      "Lifespan": 3.0,
                       "overlayType": "Galvanised",
                       "collisionPass": 0,
                       "name": ""
@@ -1461,7 +1463,7 @@
                   "saveId": null,
                   "displayModel": null,
                   "cantCreateSubProjectiles": false,
-                  "CappedPierce": 6.0,
+                  "CappedPierce": 5.0,
                   "name": "ProjectileModel_Explosion"
                 },
                 "emission": {
@@ -1587,6 +1589,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1604,18 +1607,21 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1639,12 +1645,14 @@
           "alwaysShowTarget": false,
           "projectileToExpireOnTargetChangeModel": null,
           "useTerrainHeight": true,
+          "hidePrevious": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -1668,7 +1676,7 @@
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.DamageBasedAttackSpeedModel, Assembly-CSharp",
       "damageThreshold": 1.0,
       "increasePerThreshold": 0.05,
-      "maxStacks": 20,
+      "maxStacks": 15,
       "maxTimeInFramesWithoutDamage": 120,
       "damageCap": 1.0,
       "name": ""
@@ -1867,6 +1875,7 @@
                 "multiplier": 0.0,
                 "chance": 0.35,
                 "dontRemoveOnBloonDegrade": false,
+                "checkFilterBeforeApplying": false,
                 "Lifespan": 2.0,
                 "Multiplier": 0.0,
                 "overlayType": "Stun",

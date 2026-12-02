@@ -205,6 +205,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -427,6 +428,7 @@
         "filterInvisible": false,
         "onlyAffectOnscreen": true,
         "mutatorId": "SpiritOfTheForestFar",
+        "restrictToConeAngle": 0.0,
         "name": "DamageOverTimeZoneModel_FarSpiritOfTheForest"
       },
       "damageOverTimeZoneModelMiddle": {
@@ -468,6 +470,7 @@
         "filterInvisible": false,
         "onlyAffectOnscreen": false,
         "mutatorId": "",
+        "restrictToConeAngle": 0.0,
         "name": "DamageOverTimeZoneModel_MediumSpiritOfTheForest"
       },
       "damageOverTimeZoneModelClose": {
@@ -509,6 +512,7 @@
         "filterInvisible": false,
         "onlyAffectOnscreen": true,
         "mutatorId": "SpiritOfTheForestClose",
+        "restrictToConeAngle": 0.0,
         "name": "DamageOverTimeZoneModel_CloseSpiritOfTheForest"
       },
       "middleRange": 100.0,
@@ -955,6 +959,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {

@@ -30,7 +30,7 @@
             "destroyOnTransformDestroy": false,
             "alwaysUseAge": false,
             "useRoundTime": false,
-            "name": null
+            "name": ""
           },
           "layers": 9999999,
           "overlayLayer": 0,
@@ -47,6 +47,7 @@
           "multiplier": 0.0,
           "chance": 0.0,
           "dontRemoveOnBloonDegrade": false,
+          "checkFilterBeforeApplying": false,
           "Lifespan": 0.5,
           "Multiplier": 0.0,
           "overlayType": "",

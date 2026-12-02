@@ -181,6 +181,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -673,6 +674,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -697,6 +699,7 @@
           "isSelectable": true,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -705,6 +708,7 @@
           "isSelectable": true,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -713,6 +717,7 @@
           "isSelectable": true,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -721,6 +726,7 @@
           "isSelectable": true,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -1011,6 +1017,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1030,6 +1037,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1038,6 +1046,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1046,6 +1055,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1054,6 +1064,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1237,7 +1248,6 @@
                   {
                     "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.DesperadoMarkModel, Assembly-CSharp",
                     "desperadoDamageMultiplier": 2.0,
-                    "popCashMultiplier": 2.0,
                     "name": "DesperadoMark"
                   }
                 ],
@@ -1255,6 +1265,44 @@
                 "overlayType": "DesperadoMarkOverlay",
                 "collisionPass": 1,
                 "name": ""
+              },
+              {
+                "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddBehaviorToBloonModel, Assembly-CSharp",
+                "mutationId": "DesperadoCashGain",
+                "layers": 1,
+                "lifespan": 9999999.0,
+                "lifespanFrames": 0,
+                "filter": null,
+                "filters": null,
+                "behaviors": [
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GiveCashOnPopModel, Assembly-CSharp",
+                    "flatCashAmount": 0.0,
+                    "cashMultiplier": 1.0,
+                    "assetId": {
+                      "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                      "guidRef": null,
+                      "AssetGUID": null
+                    },
+                    "lifespan": 0.0,
+                    "allowDoubleCash": true,
+                    "name": "DesperadoCashGain"
+                  }
+                ],
+                "isUnique": true,
+                "lastAppliesFirst": false,
+                "collideThisFrame": false,
+                "cascadeMutators": false,
+                "glueLevel": 0,
+                "applyOnlyIfDamaged": false,
+                "stackCount": 0,
+                "dontCopy": false,
+                "parentDamageModel": null,
+                "chance": 0.0,
+                "dontRemoveOnBloonDegrade": true,
+                "overlayType": "",
+                "collisionPass": 1,
+                "name": "AddBehaviorToBloonModel_DesperadoGiveCash"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -1336,6 +1384,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1364,6 +1413,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1372,6 +1422,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1380,6 +1431,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1388,6 +1440,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -1490,7 +1543,6 @@
                         {
                           "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.DesperadoMarkModel, Assembly-CSharp",
                           "desperadoDamageMultiplier": 2.0,
-                          "popCashMultiplier": 2.0,
                           "name": "DesperadoMark"
                         }
                       ],
@@ -1513,6 +1565,44 @@
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MarkedToPopProjectileBehaviorModel, Assembly-CSharp",
                       "collisionPass": 0,
                       "name": ""
+                    },
+                    {
+                      "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddBehaviorToBloonModel, Assembly-CSharp",
+                      "mutationId": "DesperadoCashGain",
+                      "layers": 1,
+                      "lifespan": 9999999.0,
+                      "lifespanFrames": 0,
+                      "filter": null,
+                      "filters": null,
+                      "behaviors": [
+                        {
+                          "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GiveCashOnPopModel, Assembly-CSharp",
+                          "flatCashAmount": 0.0,
+                          "cashMultiplier": 1.0,
+                          "assetId": {
+                            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                            "guidRef": null,
+                            "AssetGUID": null
+                          },
+                          "lifespan": 0.0,
+                          "allowDoubleCash": true,
+                          "name": "DesperadoCashGain"
+                        }
+                      ],
+                      "isUnique": true,
+                      "lastAppliesFirst": false,
+                      "collideThisFrame": false,
+                      "cascadeMutators": false,
+                      "glueLevel": 0,
+                      "applyOnlyIfDamaged": false,
+                      "stackCount": 0,
+                      "dontCopy": false,
+                      "parentDamageModel": null,
+                      "chance": 0.0,
+                      "dontRemoveOnBloonDegrade": true,
+                      "overlayType": "",
+                      "collisionPass": 1,
+                      "name": "AddBehaviorToBloonModel_DesperadoGiveCash"
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -1595,6 +1685,7 @@
                 "additionalRotation": 0,
                 "rotateTower": false,
                 "useMainAttackRotation": false,
+                "ignoreMainAttackIfPaused": false,
                 "name": ""
               },
               {
@@ -1627,6 +1718,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               },
@@ -1635,6 +1727,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               },
@@ -1643,6 +1736,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               },
@@ -1651,6 +1745,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               }
@@ -1927,6 +2022,7 @@
                 "additionalRotation": 0,
                 "rotateTower": true,
                 "useMainAttackRotation": false,
+                "ignoreMainAttackIfPaused": false,
                 "name": ""
               },
               {
@@ -1959,6 +2055,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               },
@@ -1967,6 +2064,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               },
@@ -1975,6 +2073,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               },
@@ -1983,6 +2082,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               }

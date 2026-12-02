@@ -194,6 +194,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -1009,6 +1010,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1306,6 +1308,7 @@
                                 "bloonTag": "Moab",
                                 "extraAmount": 1,
                                 "destroyProjectileIfPierceNotEnough": false,
+                                "bloonTags": null,
                                 "collisionPass": -1,
                                 "name": "CollideExtraPierceReductionModel_Moab"
                               },
@@ -1314,6 +1317,7 @@
                                 "bloonTag": "Bfb",
                                 "extraAmount": 1,
                                 "destroyProjectileIfPierceNotEnough": false,
+                                "bloonTags": null,
                                 "collisionPass": -1,
                                 "name": "CollideExtraPierceReductionModel_Bfb"
                               },
@@ -1322,6 +1326,7 @@
                                 "bloonTag": "Zomg",
                                 "extraAmount": 3,
                                 "destroyProjectileIfPierceNotEnough": false,
+                                "bloonTags": null,
                                 "collisionPass": -1,
                                 "name": "CollideExtraPierceReductionModel_Zomg"
                               },
@@ -1330,6 +1335,7 @@
                                 "bloonTag": "Bad",
                                 "extraAmount": 9,
                                 "destroyProjectileIfPierceNotEnough": false,
+                                "bloonTags": null,
                                 "collisionPass": -1,
                                 "name": "CollideExtraPierceReductionModel_Bad"
                               },
@@ -1338,6 +1344,7 @@
                                 "bloonTag": "Ddt",
                                 "extraAmount": 3,
                                 "destroyProjectileIfPierceNotEnough": false,
+                                "bloonTags": null,
                                 "collisionPass": -1,
                                 "name": "CollideExtraPierceReductionModel_Ddt"
                               },
@@ -1793,6 +1800,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         }
       ],
@@ -2052,6 +2060,7 @@
                   "additionalRotation": 0,
                   "rotateTower": true,
                   "useMainAttackRotation": false,
+                  "ignoreMainAttackIfPaused": false,
                   "name": ""
                 },
                 {

@@ -178,6 +178,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "BananaFarmerPro",
@@ -568,6 +569,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "BananaFarmerPro",
@@ -959,6 +961,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "BananaFarmerPro",
@@ -1343,6 +1346,7 @@
                     "speedMultiplier": 1.0,
                     "tagFilter": [],
                     "tagInclusive": false,
+                    "constantSpeed": 0.0,
                     "overlayType": "",
                     "collisionPass": 0,
                     "name": ""
@@ -1436,6 +1440,7 @@
               "additionalRotation": 0,
               "rotateTower": true,
               "useMainAttackRotation": false,
+              "ignoreMainAttackIfPaused": false,
               "name": ""
             }
           ],
@@ -1598,6 +1603,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "BananaFarmerPro",
@@ -1982,6 +1988,7 @@
                     "speedMultiplier": 1.0,
                     "tagFilter": [],
                     "tagInclusive": false,
+                    "constantSpeed": 0.0,
                     "overlayType": "",
                     "collisionPass": 0,
                     "name": ""
@@ -2075,6 +2082,7 @@
               "additionalRotation": 0,
               "rotateTower": true,
               "useMainAttackRotation": false,
+              "ignoreMainAttackIfPaused": false,
               "name": ""
             }
           ],
@@ -2242,6 +2250,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "BananaFarmerPro",
@@ -3047,6 +3056,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "BananaFarmerPro",
@@ -3976,6 +3986,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "BananaFarmerPro",
@@ -4910,6 +4921,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "BananaFarmerPro",
@@ -5098,6 +5110,7 @@
           "upgradeId": "",
           "dontAffectOthersInCoop": false,
           "isGlobal": false,
+          "filters": null,
           "buffLocsName": "",
           "buffIconName": "",
           "maxStackSize": 4,
@@ -5355,6 +5368,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "BananaFarmerPro",
@@ -5543,6 +5557,7 @@
           "upgradeId": "",
           "dontAffectOthersInCoop": false,
           "isGlobal": false,
+          "filters": null,
           "buffLocsName": "",
           "buffIconName": "",
           "maxStackSize": 4,
@@ -5811,6 +5826,7 @@
       "useAirUnitHeight": false,
       "isTransformedTower": false,
       "cantBeStunned": false,
+      "cantBeFrozen": false,
       "_powerProTowerModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
         "powerId": "BananaFarmerPro",
@@ -5999,6 +6015,7 @@
           "upgradeId": "",
           "dontAffectOthersInCoop": false,
           "isGlobal": false,
+          "filters": null,
           "buffLocsName": "",
           "buffIconName": "",
           "maxStackSize": 4,
@@ -6329,6 +6346,7 @@
     "useAirUnitHeight": false,
     "isTransformedTower": false,
     "cantBeStunned": false,
+    "cantBeFrozen": false,
     "_powerProTowerModel": {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel, Assembly-CSharp",
       "powerId": "BananaFarmerPro",

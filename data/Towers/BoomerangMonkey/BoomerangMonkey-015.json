@@ -193,6 +193,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -1208,6 +1209,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1534,6 +1536,7 @@
                 "lifespanFrames": 0,
                 "chance": 0.0,
                 "dontRemoveOnBloonDegrade": false,
+                "checkFilterBeforeApplying": false,
                 "Lifespan": 0.25,
                 "Multiplier": 0.0,
                 "overlayType": "",
@@ -1891,6 +1894,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {

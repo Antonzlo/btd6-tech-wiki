@@ -184,6 +184,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": true,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -253,14 +254,17 @@
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.ToggleFocusStanceModel, Assembly-CSharp",
-      "rangeMultiplier": 1.35,
+      "rangeMultiplier": 1.25,
       "rateMultiplier": 1.25,
       "projectilelifespanMultiplier": 1.1,
       "cooldown": 0.0,
       "mutatorId": "",
       "isUnique": false,
       "swapWeapon": false,
-      "weaponSwapsIds": [],
+      "weaponSwapsIds": [
+        "MainWeapon",
+        "LongWeapon"
+      ],
       "name": ""
     },
     {
@@ -510,7 +514,7 @@
             },
             "id": "Projectile",
             "maxPierce": 1.0,
-            "pierce": 6.0,
+            "pierce": 10.0,
             "scale": 1.0,
             "ignoreBlockers": true,
             "usePointCollisionWithBloons": false,
@@ -636,7 +640,7 @@
                   },
                   "id": "Explosion",
                   "maxPierce": -1.0,
-                  "pierce": 6.0,
+                  "pierce": 10.0,
                   "scale": 1.0,
                   "ignoreBlockers": false,
                   "usePointCollisionWithBloons": false,
@@ -722,7 +726,7 @@
                         "Freeze"
                       ],
                       "damageMultiplier": 1.0,
-                      "damageAdditive": 8.0,
+                      "damageAdditive": 12.0,
                       "mustIncludeAllStates": false,
                       "applyOverMaxDamage": true,
                       "mustBeModified": false,
@@ -743,7 +747,7 @@
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ChilledModel, Assembly-CSharp",
-                      "chilledDuration": 2.0,
+                      "chilledDuration": 3.0,
                       "slowDuration": 1.0,
                       "pierceCost": -1.0,
                       "multiplier": 0.75,
@@ -753,7 +757,7 @@
                       "moabStageOneSlowMod": 0.9,
                       "moabStageTwoSlowMod": 0.95,
                       "shrapnelRange": 300.0,
-                      "shrapnelCount": 2,
+                      "shrapnelCount": 10,
                       "projectile": {
                         "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileModel, Assembly-CSharp",
                         "display": {
@@ -763,7 +767,7 @@
                         },
                         "id": "IceShard",
                         "maxPierce": -1.0,
-                        "pierce": 3.0,
+                        "pierce": 5.0,
                         "scale": 1.0,
                         "ignoreBlockers": false,
                         "usePointCollisionWithBloons": false,
@@ -779,7 +783,7 @@
                         "behaviors": [
                           {
                             "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
-                            "damage": 6.0,
+                            "damage": 12.0,
                             "maxDamage": -1.0,
                             "distributeToChildren": true,
                             "overrideDistributeBlocker": false,
@@ -788,7 +792,7 @@
                             "immuneBloonPropertiesOriginal": 12,
                             "ignoreImmunityDestroy": false,
                             "ignoreDamageMultipliers": false,
-                            "CappedDamage": 6.0,
+                            "CappedDamage": 12.0,
                             "collisionPass": 0,
                             "name": "DamageModel_IceShard_"
                           },
@@ -839,7 +843,7 @@
                             "enablePercentChanceToFreeze": false,
                             "damageModel": {
                               "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
-                              "damage": 6.0,
+                              "damage": 12.0,
                               "maxDamage": -1.0,
                               "distributeToChildren": true,
                               "overrideDistributeBlocker": false,
@@ -848,7 +852,7 @@
                               "immuneBloonPropertiesOriginal": 12,
                               "ignoreImmunityDestroy": false,
                               "ignoreDamageMultipliers": false,
-                              "CappedDamage": 6.0,
+                              "CappedDamage": 12.0,
                               "collisionPass": 0,
                               "name": "DamageModel_IceShard_"
                             },
@@ -860,9 +864,9 @@
                               "name": "GrowBlockModel_FreezeGrowBlock"
                             },
                             "applyAfterDamage": true,
-                            "lifespan": 1.5,
+                            "lifespan": 3.0,
                             "lifespanFrames": 0,
-                            "Lifespan": 1.5,
+                            "Lifespan": 3.0,
                             "overlayType": "Ice",
                             "collisionPass": 1,
                             "name": ""
@@ -911,7 +915,7 @@
                         "saveId": null,
                         "displayModel": null,
                         "cantCreateSubProjectiles": false,
-                        "CappedPierce": 3.0,
+                        "CappedPierce": 5.0,
                         "name": "ProjectileModel_IceShard"
                       },
                       "emission": {
@@ -958,7 +962,7 @@
                         "name": ""
                       },
                       "lifespanFrames": 0,
-                      "Lifespan": 2.0,
+                      "Lifespan": 3.0,
                       "overlayType": "Chilled",
                       "collisionPass": -1,
                       "name": "ChilledModel_ChilledModel"
@@ -990,9 +994,9 @@
                         "behaviors": [
                           {
                             "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AgeRandomModel, Assembly-CSharp",
-                            "minLifespan": 2.0,
+                            "minLifespan": 6.0,
                             "minLifespanFrames": 0,
-                            "maxLifespan": 4.0,
+                            "maxLifespan": 8.0,
                             "maxLifespanFrames": 0,
                             "rounds": 1,
                             "useRoundTime": true,
@@ -1033,6 +1037,7 @@
                             "multiplier": 0.5,
                             "chance": 100.0,
                             "dontRemoveOnBloonDegrade": false,
+                            "checkFilterBeforeApplying": false,
                             "Lifespan": 3.0,
                             "Multiplier": 0.5,
                             "overlayType": "",
@@ -1601,9 +1606,9 @@
                         "behaviors": [
                           {
                             "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AgeRandomModel, Assembly-CSharp",
-                            "minLifespan": 2.0,
+                            "minLifespan": 6.0,
                             "minLifespanFrames": 0,
-                            "maxLifespan": 4.0,
+                            "maxLifespan": 8.0,
                             "maxLifespanFrames": 0,
                             "rounds": 1,
                             "useRoundTime": true,
@@ -1644,6 +1649,7 @@
                             "multiplier": 0.5,
                             "chance": 100.0,
                             "dontRemoveOnBloonDegrade": false,
+                            "checkFilterBeforeApplying": false,
                             "Lifespan": 3.0,
                             "Multiplier": 0.5,
                             "overlayType": "",
@@ -2196,6 +2202,20 @@
                       "name": "AddHeatToBloonModel_Explosion"
                     },
                     {
+                      "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModifierForTagModel, Assembly-CSharp",
+                      "tag": "Moabs",
+                      "tags": [
+                        "Moabs"
+                      ],
+                      "damageMultiplier": 1.0,
+                      "damageAddative": 6.0,
+                      "mustIncludeAllTags": false,
+                      "applyOverMaxDamage": false,
+                      "ignoreTag": false,
+                      "collisionPass": 0,
+                      "name": "DamageModifierForTagModel_Explosion"
+                    },
+                    {
                       "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
                       "display": {
                         "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -2239,7 +2259,7 @@
                   "saveId": null,
                   "displayModel": null,
                   "cantCreateSubProjectiles": false,
-                  "CappedPierce": 6.0,
+                  "CappedPierce": 10.0,
                   "name": "ProjectileModel_Explosion"
                 },
                 "emission": {
@@ -2359,6 +2379,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -2376,18 +2397,21 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -2411,12 +2435,14 @@
           "alwaysShowTarget": false,
           "projectileToExpireOnTargetChangeModel": null,
           "useTerrainHeight": true,
+          "hidePrevious": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -2440,7 +2466,7 @@
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.DamageBasedAttackSpeedModel, Assembly-CSharp",
       "damageThreshold": 1.0,
       "increasePerThreshold": 0.05,
-      "maxStacks": 20,
+      "maxStacks": 15,
       "maxTimeInFramesWithoutDamage": 120,
       "damageCap": 1.0,
       "name": ""

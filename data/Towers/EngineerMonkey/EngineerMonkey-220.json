@@ -180,6 +180,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -619,6 +620,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -876,6 +878,7 @@
                   "useAirUnitHeight": false,
                   "isTransformedTower": false,
                   "cantBeStunned": false,
+                  "cantBeFrozen": false,
                   "_powerProTowerModel": null,
                   "frontierId": -1,
                   "towerSize": 0,
@@ -935,6 +938,8 @@
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel, Assembly-CSharp",
                       "expireOnRoundComplete": false,
                       "expireOnDefeatScreen": false,
+                      "buffLocsName": "",
+                      "buffIconName": "",
                       "lifespan": 25.0,
                       "lifespanFrames": 0,
                       "rounds": 0,
@@ -1248,6 +1253,7 @@
                           "additionalRotation": 0,
                           "rotateTower": false,
                           "useMainAttackRotation": false,
+                          "ignoreMainAttackIfPaused": false,
                           "name": ""
                         },
                         {
@@ -1698,6 +1704,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         }
       ],

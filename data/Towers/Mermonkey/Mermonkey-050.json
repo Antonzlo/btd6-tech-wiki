@@ -67,6 +67,12 @@
       "mod": "HotMagic",
       "target": "",
       "name": "MermonkeyUpgrades"
+    },
+    {
+      "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
+      "mod": "TheOceansChosen",
+      "target": "",
+      "name": "MermonkeyUpgrades"
     }
   ],
   "ignoreTowerForSelection": false,
@@ -182,6 +188,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": true,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -239,7 +246,7 @@
   "behaviors": [
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PlacementBehaviors.PlacementAreaTypeRangeBuffModel, Assembly-CSharp",
-      "rangeMultiplier": 1.35,
+      "rangeMultiplier": 1.3,
       "name": ""
     },
     {
@@ -1535,6 +1542,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1919,6 +1927,7 @@
                         "multiplier": 0.5,
                         "chance": 0.0,
                         "dontRemoveOnBloonDegrade": false,
+                        "checkFilterBeforeApplying": false,
                         "Lifespan": 8.0,
                         "Multiplier": 0.5,
                         "overlayType": "Ice",
@@ -2069,10 +2078,12 @@
                   "additionalRotation": 0,
                   "rotateTower": true,
                   "useMainAttackRotation": false,
+                  "ignoreMainAttackIfPaused": false,
                   "name": ""
                 },
                 {
                   "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.CreateEffectWhileAttackingModel, Assembly-CSharp",
+                  "delayUntilExitEffect": 0.0,
                   "effectModel": {
                     "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
                     "assetId": {

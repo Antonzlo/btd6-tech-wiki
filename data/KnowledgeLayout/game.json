@@ -1,5 +1,5 @@
 {
-  "version": "57.4",
+  "version": "58.0",
   "towerSet": [
     {
       "id": "DartMonkey",
@@ -106,8 +106,12 @@
       "index": 25
     },
     {
-      "id": "Sheriff",
+      "id": "Bloonscrapper",
       "index": 26
+    },
+    {
+      "id": "Sheriff",
+      "index": 27
     }
   ],
   "heroSet": [

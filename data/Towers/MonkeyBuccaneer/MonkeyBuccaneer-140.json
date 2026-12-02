@@ -211,6 +211,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -544,10 +545,10 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.TravelStraitModel, Assembly-CSharp",
                 "speed": 200.0,
                 "speedFrames": 0.0,
-                "lifespan": 0.5,
+                "lifespan": 0.35,
                 "lifespanFrames": 0,
                 "Speed": 200.0,
-                "Lifespan": 0.5,
+                "Lifespan": 0.35,
                 "collisionPass": 0,
                 "name": "TravelStraitModel_Projectile"
               },
@@ -769,10 +770,10 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.TravelStraitModel, Assembly-CSharp",
                 "speed": 200.0,
                 "speedFrames": 0.0,
-                "lifespan": 0.5,
+                "lifespan": 0.35,
                 "lifespanFrames": 0,
                 "Speed": 200.0,
-                "Lifespan": 0.5,
+                "Lifespan": 0.35,
                 "collisionPass": 0,
                 "name": "TravelStraitModel_Projectile"
               },
@@ -1934,29 +1935,34 @@
           "additionalRotation": -90,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -2050,20 +2056,6 @@
                         "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel, Assembly-CSharp",
                         "speed": 150.0,
                         "speedFrames": 0.0,
-                        "increaseMoabBloonWorth": false,
-                        "multiplier": 2.0,
-                        "additive": 0.0,
-                        "increaseWorthTextEffectModel": {
-                          "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel, Assembly-CSharp",
-                          "assetId": {
-                            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                            "guidRef": "80178409df24b3b479342ed73cffb63d",
-                            "AssetGUID": "80178409df24b3b479342ed73cffb63d"
-                          },
-                          "lifespan": 2.0,
-                          "displayFullPayout": true,
-                          "name": ""
-                        },
                         "destroyBloonRadius": 6.0,
                         "displayAtEjectId": {
                           "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -2320,6 +2312,7 @@
                   "additionalRotation": -90,
                   "rotateTower": true,
                   "useMainAttackRotation": false,
+                  "ignoreMainAttackIfPaused": false,
                   "name": ""
                 }
               ],

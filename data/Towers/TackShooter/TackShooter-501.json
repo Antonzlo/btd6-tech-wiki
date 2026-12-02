@@ -199,6 +199,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -830,6 +831,7 @@
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.CreateEffectWhileAttackingModel, Assembly-CSharp",
+          "delayUntilExitEffect": 1.0,
           "effectModel": {
             "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
             "assetId": {

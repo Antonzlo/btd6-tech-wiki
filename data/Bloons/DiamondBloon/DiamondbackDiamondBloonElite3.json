@@ -1,6 +1,5 @@
 {
   "$type": "Il2CppAssets.Scripts.Models.Bloons.BloonModel, Assembly-CSharp",
-  "bloonProperties": 0,
   "id": "DiamondbackDiamondBloonElite3",
   "baseId": "DiamondBloon",
   "display": {
@@ -231,6 +230,7 @@
     }
   ],
   "collisionGroup": null,
+  "bloonProperties": 0,
   "depletionEffects": [
     {
       "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",

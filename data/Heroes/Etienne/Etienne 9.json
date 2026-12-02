@@ -216,6 +216,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -806,6 +807,7 @@
         "useAirUnitHeight": false,
         "isTransformedTower": false,
         "cantBeStunned": false,
+        "cantBeFrozen": false,
         "_powerProTowerModel": null,
         "frontierId": -1,
         "towerSize": 0,
@@ -841,6 +843,8 @@
             "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel, Assembly-CSharp",
             "expireOnRoundComplete": false,
             "expireOnDefeatScreen": false,
+            "buffLocsName": "",
+            "buffIconName": "",
             "lifespan": 9999999.0,
             "lifespanFrames": 0,
             "rounds": 0,
@@ -1197,6 +1201,7 @@
                 "additionalRotation": 0,
                 "rotateTower": true,
                 "useMainAttackRotation": false,
+                "ignoreMainAttackIfPaused": false,
                 "name": ""
               },
               {
@@ -1222,6 +1227,7 @@
                 "mustBeInRangeOfParent": true,
                 "isSelectable": true,
                 "pursuitDistance": 45.0,
+                "stayInTowerRange": false,
                 "isOnSubTower": true,
                 "name": ""
               }
@@ -1674,6 +1680,7 @@
               "useAirUnitHeight": false,
               "isTransformedTower": false,
               "cantBeStunned": false,
+              "cantBeFrozen": false,
               "_powerProTowerModel": null,
               "frontierId": -1,
               "towerSize": 0,
@@ -1709,6 +1716,8 @@
                   "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel, Assembly-CSharp",
                   "expireOnRoundComplete": false,
                   "expireOnDefeatScreen": false,
+                  "buffLocsName": "",
+                  "buffIconName": "",
                   "lifespan": 31.5,
                   "lifespanFrames": 0,
                   "rounds": 0,
@@ -2065,6 +2074,7 @@
                       "additionalRotation": 0,
                       "rotateTower": true,
                       "useMainAttackRotation": false,
+                      "ignoreMainAttackIfPaused": false,
                       "name": ""
                     },
                     {
@@ -2090,6 +2100,7 @@
                       "mustBeInRangeOfParent": true,
                       "isSelectable": true,
                       "pursuitDistance": 45.0,
+                      "stayInTowerRange": false,
                       "isOnSubTower": true,
                       "name": ""
                     }
@@ -2363,8 +2374,8 @@
             "name": ""
           },
           "ejectX": 0.0,
-          "ejectY": 11.0,
-          "ejectZ": -3.6,
+          "ejectY": 0.0,
+          "ejectZ": 0.0,
           "projectile": {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileModel, Assembly-CSharp",
             "display": {
@@ -2586,6 +2597,7 @@
                   "useAirUnitHeight": false,
                   "isTransformedTower": false,
                   "cantBeStunned": false,
+                  "cantBeFrozen": false,
                   "_powerProTowerModel": null,
                   "frontierId": -1,
                   "towerSize": 0,
@@ -2869,6 +2881,10 @@
               "$type": "Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.WeaponRateMinModel, Assembly-CSharp",
               "min": 1.0,
               "name": ""
+            },
+            {
+              "$type": "Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.IgnoreThrowMarkerModel, Assembly-CSharp",
+              "name": ""
             }
           ],
           "rate": 1.0,
@@ -2882,7 +2898,7 @@
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.0,
-          "UseThrowMarker": true,
+          "UseThrowMarker": false,
           "name": "WeaponModel_Weapon"
         }
       ],

@@ -199,6 +199,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -1252,6 +1253,7 @@
                 "speedMultiplier": 2.0,
                 "tagFilter": [],
                 "tagInclusive": false,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": ""
@@ -1287,6 +1289,7 @@
                 "bloonTag": "Moab",
                 "extraAmount": 2,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": "CollideExtraPierceReductionModel_Moab"
               },
@@ -1295,6 +1298,7 @@
                 "bloonTag": "Bfb",
                 "extraAmount": 8,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": "CollideExtraPierceReductionModel_Bfb"
               },
@@ -1303,6 +1307,7 @@
                 "bloonTag": "Ddt",
                 "extraAmount": 6,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": "CollideExtraPierceReductionModel_Ddt"
               },
@@ -1311,6 +1316,7 @@
                 "bloonTag": "Zomg",
                 "extraAmount": 32,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": "CollideExtraPierceReductionModel_Zomg"
               },
@@ -2155,6 +2161,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -2353,6 +2360,7 @@
                 "speedMultiplier": 1.0,
                 "tagFilter": [],
                 "tagInclusive": false,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": ""
@@ -2498,6 +2506,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {

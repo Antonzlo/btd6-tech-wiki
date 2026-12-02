@@ -222,6 +222,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -1697,6 +1698,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": true,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -2820,6 +2822,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -2869,6 +2872,7 @@
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetEliteTargettingModel, Assembly-CSharp",
           "isSelectable": false,
           "percentageThroughMap": 0.5,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -2878,6 +2882,7 @@
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetEliteTargettingModel, Assembly-CSharp",
         "isSelectable": false,
         "percentageThroughMap": 0.5,
+        "cantPrioritiseCamoOverride": false,
         "isOnSubTower": false,
         "name": ""
       },
@@ -2975,6 +2980,7 @@
                         "multiplier": 0.0,
                         "chance": 0.0,
                         "dontRemoveOnBloonDegrade": false,
+                        "checkFilterBeforeApplying": false,
                         "Lifespan": 6.0,
                         "Multiplier": 0.0,
                         "overlayType": "Stun",

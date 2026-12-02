@@ -126,6 +126,7 @@
                 "Purple"
               ],
               "tagInclusive": true,
+              "constantSpeed": 0.0,
               "overlayType": "",
               "collisionPass": 0,
               "name": ""
@@ -342,6 +343,7 @@
                 "Purple"
               ],
               "tagInclusive": true,
+              "constantSpeed": 0.0,
               "overlayType": "",
               "collisionPass": 0,
               "name": ""

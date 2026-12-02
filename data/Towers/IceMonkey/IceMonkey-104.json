@@ -194,6 +194,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -534,8 +535,8 @@
         "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
         "assetId": {
           "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-          "guidRef": "0df55a1a5432bf54eb811f8e099c49c3",
-          "AssetGUID": "0df55a1a5432bf54eb811f8e099c49c3"
+          "guidRef": "823809b31a6cbab4cab5efc530f919f7",
+          "AssetGUID": "823809b31a6cbab4cab5efc530f919f7"
         },
         "scale": 1.0,
         "lifespan": 6.0,
@@ -546,7 +547,7 @@
         "destroyOnTransformDestroy": false,
         "alwaysUseAge": false,
         "useRoundTime": false,
-        "name": "EffectModel_UpgradeEffect"
+        "name": "EffectModel_UpgradeEffectTier5"
       },
       "createOnAirUnit": false,
       "name": "CreateEffectOnUpgradeModel_IceMonkey-104"
@@ -717,6 +718,7 @@
                       "multiplier": 0.5,
                       "chance": 0.0,
                       "dontRemoveOnBloonDegrade": false,
+                      "checkFilterBeforeApplying": false,
                       "Lifespan": 9999999.0,
                       "Multiplier": 0.5,
                       "overlayType": "",
@@ -1231,6 +1233,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {

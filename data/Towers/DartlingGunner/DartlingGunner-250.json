@@ -166,6 +166,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -504,6 +505,7 @@
                 "bloonTag": "",
                 "extraAmount": 1,
                 "destroyProjectileIfPierceNotEnough": true,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": ""
               },
@@ -1071,6 +1073,7 @@
           "alwaysShowTarget": false,
           "projectileToExpireOnTargetChangeModel": null,
           "useTerrainHeight": false,
+          "hidePrevious": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1273,7 +1276,7 @@
                                 "Moabs"
                               ],
                               "damageMultiplier": 1.0,
-                              "damageAddative": 250.0,
+                              "damageAddative": 200.0,
                               "mustIncludeAllTags": false,
                               "applyOverMaxDamage": false,
                               "ignoreTag": false,
@@ -1510,7 +1513,7 @@
                                 "Moabs"
                               ],
                               "damageMultiplier": 1.0,
-                              "damageAddative": 250.0,
+                              "damageAddative": 200.0,
                               "mustIncludeAllTags": false,
                               "applyOverMaxDamage": false,
                               "ignoreTag": false,

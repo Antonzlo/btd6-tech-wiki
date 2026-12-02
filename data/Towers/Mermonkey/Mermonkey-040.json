@@ -67,6 +67,12 @@
       "mod": "HotMagic",
       "target": "",
       "name": "MermonkeyUpgrades"
+    },
+    {
+      "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
+      "mod": "TheOceansChosen",
+      "target": "",
+      "name": "MermonkeyUpgrades"
     }
   ],
   "ignoreTowerForSelection": false,
@@ -187,6 +193,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": true,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -244,7 +251,7 @@
   "behaviors": [
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PlacementBehaviors.PlacementAreaTypeRangeBuffModel, Assembly-CSharp",
-      "rangeMultiplier": 1.35,
+      "rangeMultiplier": 1.3,
       "name": ""
     },
     {
@@ -402,8 +409,8 @@
         "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
         "assetId": {
           "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-          "guidRef": "0df55a1a5432bf54eb811f8e099c49c3",
-          "AssetGUID": "0df55a1a5432bf54eb811f8e099c49c3"
+          "guidRef": "823809b31a6cbab4cab5efc530f919f7",
+          "AssetGUID": "823809b31a6cbab4cab5efc530f919f7"
         },
         "scale": 1.0,
         "lifespan": 6.0,
@@ -1011,6 +1018,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1355,10 +1363,12 @@
                   "additionalRotation": 0,
                   "rotateTower": true,
                   "useMainAttackRotation": false,
+                  "ignoreMainAttackIfPaused": false,
                   "name": ""
                 },
                 {
                   "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.CreateEffectWhileAttackingModel, Assembly-CSharp",
+                  "delayUntilExitEffect": 0.0,
                   "effectModel": {
                     "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
                     "assetId": {

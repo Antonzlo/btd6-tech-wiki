@@ -1,6 +1,5 @@
 {
   "$type": "Il2CppAssets.Scripts.Models.Bloons.BloonModel, Assembly-CSharp",
-  "bloonProperties": 64,
   "id": "GlassBloon",
   "baseId": "GlassBloon",
   "display": {
@@ -180,6 +179,7 @@
     }
   ],
   "collisionGroup": null,
+  "bloonProperties": 64,
   "depletionEffects": [
     {
       "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",

@@ -1,6 +1,5 @@
 {
   "$type": "Il2CppAssets.Scripts.Models.Bloons.BloonModel, Assembly-CSharp",
-  "bloonProperties": 0,
   "id": "Tombstone2",
   "baseId": "Tombstone",
   "display": {
@@ -267,6 +266,7 @@
     }
   ],
   "collisionGroup": null,
+  "bloonProperties": 0,
   "depletionEffects": [],
   "isMoab": false,
   "isBoss": false,

@@ -131,7 +131,7 @@
                       "destroyOnTransformDestroy": false,
                       "alwaysUseAge": false,
                       "useRoundTime": false,
-                      "name": null
+                      "name": ""
                     },
                     "layers": 1,
                     "overlayLayer": 0,
@@ -148,6 +148,7 @@
                     "multiplier": 0.0,
                     "chance": 0.0,
                     "dontRemoveOnBloonDegrade": false,
+                    "checkFilterBeforeApplying": false,
                     "Lifespan": 7.0,
                     "Multiplier": 0.0,
                     "overlayType": "",
@@ -311,7 +312,7 @@
                       "destroyOnTransformDestroy": false,
                       "alwaysUseAge": false,
                       "useRoundTime": false,
-                      "name": null
+                      "name": ""
                     },
                     "layers": 1,
                     "overlayLayer": 0,
@@ -328,6 +329,7 @@
                     "multiplier": 0.0,
                     "chance": 0.0,
                     "dontRemoveOnBloonDegrade": false,
+                    "checkFilterBeforeApplying": false,
                     "Lifespan": 7.0,
                     "Multiplier": 0.0,
                     "overlayType": "",

@@ -168,6 +168,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -406,10 +407,11 @@
             "multiplier": 0.5,
             "chance": 0.0,
             "dontRemoveOnBloonDegrade": false,
+            "checkFilterBeforeApplying": false,
             "Lifespan": 9999999.0,
             "Multiplier": 0.5,
             "overlayType": "",
-            "collisionPass": -1,
+            "collisionPass": 1,
             "name": "SlowModel_Permafrost"
           },
           {
@@ -964,10 +966,11 @@
                 "multiplier": 0.5,
                 "chance": 0.0,
                 "dontRemoveOnBloonDegrade": false,
+                "checkFilterBeforeApplying": false,
                 "Lifespan": 9999999.0,
                 "Multiplier": 0.5,
                 "overlayType": "",
-                "collisionPass": -1,
+                "collisionPass": 1,
                 "name": "SlowModel_Permafrost"
               },
               {

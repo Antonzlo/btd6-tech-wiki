@@ -227,6 +227,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": true,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -750,7 +751,7 @@
             },
             "id": "BaseProjectile",
             "maxPierce": 0.0,
-            "pierce": 6.0,
+            "pierce": 5.0,
             "scale": 1.0,
             "ignoreBlockers": false,
             "usePointCollisionWithBloons": false,
@@ -860,7 +861,7 @@
             "saveId": null,
             "displayModel": null,
             "cantCreateSubProjectiles": false,
-            "CappedPierce": 6.0,
+            "CappedPierce": 5.0,
             "name": "ProjectileModel_BaseProjectile"
           },
           "fireWithoutTarget": false,
@@ -877,7 +878,7 @@
                 },
                 "id": "DistractionProjectile",
                 "maxPierce": 0.0,
-                "pierce": 6.0,
+                "pierce": 5.0,
                 "scale": 1.0,
                 "ignoreBlockers": true,
                 "usePointCollisionWithBloons": false,
@@ -949,6 +950,7 @@
                       "Bad"
                     ],
                     "tagInclusive": true,
+                    "constantSpeed": 0.0,
                     "overlayType": "",
                     "collisionPass": 0,
                     "name": ""
@@ -996,7 +998,7 @@
                 "saveId": null,
                 "displayModel": null,
                 "cantCreateSubProjectiles": false,
-                "CappedPierce": 6.0,
+                "CappedPierce": 5.0,
                 "name": "ProjectileModel_DistractionProjectile"
               },
               "emissionModel": {
@@ -1004,9 +1006,9 @@
                 "behaviors": null,
                 "name": ""
               },
-              "interval": 4,
+              "interval": 5,
               "alternateAnimation": -1,
-              "priority": 0,
+              "priority": 3,
               "name": "AlternateProjectileModel_Distraction"
             },
             {
@@ -1134,6 +1136,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1331,7 +1334,7 @@
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
-                      "damage": 2.0,
+                      "damage": 1.0,
                       "maxDamage": 0.0,
                       "distributeToChildren": true,
                       "overrideDistributeBlocker": false,
@@ -1340,7 +1343,7 @@
                       "immuneBloonPropertiesOriginal": 72,
                       "ignoreImmunityDestroy": false,
                       "ignoreDamageMultipliers": false,
-                      "CappedDamage": 2.0,
+                      "CappedDamage": 1.0,
                       "collisionPass": 0,
                       "name": "DamageModel_LightningProj_"
                     },
@@ -1693,7 +1696,7 @@
             "ignoreTowerForSelection": false,
             "footprint": {
               "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.CircleFootprintModel, Assembly-CSharp",
-              "radius": 7.0,
+              "radius": 8.0,
               "doesntBlockTowerPlacement": false,
               "ignoresPlacementCheck": false,
               "ignoresTowerOverlap": false,
@@ -1791,6 +1794,7 @@
             "useAirUnitHeight": false,
             "isTransformedTower": true,
             "cantBeStunned": true,
+            "cantBeFrozen": false,
             "_powerProTowerModel": null,
             "frontierId": -1,
             "towerSize": 0,
@@ -2839,6 +2843,7 @@
                     "additionalRotation": 0,
                     "rotateTower": true,
                     "useMainAttackRotation": false,
+                    "ignoreMainAttackIfPaused": false,
                     "name": ""
                   },
                   {
@@ -3043,7 +3048,7 @@
                               },
                               {
                                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
-                                "damage": 2.0,
+                                "damage": 1.0,
                                 "maxDamage": 0.0,
                                 "distributeToChildren": true,
                                 "overrideDistributeBlocker": false,
@@ -3052,7 +3057,7 @@
                                 "immuneBloonPropertiesOriginal": 72,
                                 "ignoreImmunityDestroy": false,
                                 "ignoreDamageMultipliers": false,
-                                "CappedDamage": 2.0,
+                                "CappedDamage": 1.0,
                                 "collisionPass": 0,
                                 "name": "DamageModel_LightningProj_"
                               },
@@ -3405,7 +3410,7 @@
                 "name": "DisplayModel_TowerDisplay"
               }
             ],
-            "radius": 7.0,
+            "radius": 8.0,
             "cachedThrowMarkerHeight": 0.0,
             "RadiusSquared": 0.0,
             "name": "MasquedMacaque 4"
@@ -3945,6 +3950,7 @@
                             "multiplier": 0.5,
                             "chance": 0.0,
                             "dontRemoveOnBloonDegrade": false,
+                            "checkFilterBeforeApplying": false,
                             "Lifespan": 12.0,
                             "Multiplier": 0.5,
                             "overlayType": "",
@@ -4166,6 +4172,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {

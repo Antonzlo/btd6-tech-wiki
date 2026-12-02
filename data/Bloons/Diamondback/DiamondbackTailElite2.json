@@ -1,6 +1,5 @@
 {
   "$type": "Il2CppAssets.Scripts.Models.Bloons.BloonModel, Assembly-CSharp",
-  "bloonProperties": 0,
   "id": "DiamondbackTailElite2",
   "baseId": "Diamondback",
   "display": {
@@ -232,6 +231,7 @@
     ],
     "name": ""
   },
+  "bloonProperties": 0,
   "depletionEffects": [],
   "isMoab": true,
   "isBoss": true,

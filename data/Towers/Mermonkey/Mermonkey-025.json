@@ -67,6 +67,12 @@
       "mod": "HotMagic",
       "target": "",
       "name": "MermonkeyUpgrades"
+    },
+    {
+      "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
+      "mod": "TheOceansChosen",
+      "target": "",
+      "name": "MermonkeyUpgrades"
     }
   ],
   "ignoreTowerForSelection": false,
@@ -171,6 +177,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -228,7 +235,7 @@
   "behaviors": [
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PlacementBehaviors.PlacementAreaTypeRangeBuffModel, Assembly-CSharp",
-      "rangeMultiplier": 1.35,
+      "rangeMultiplier": 1.3,
       "name": ""
     },
     {
@@ -473,6 +480,12 @@
             "mod": "HotMagic",
             "target": "",
             "name": "MermonkeyUpgrades"
+          },
+          {
+            "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
+            "mod": "TheOceansChosen",
+            "target": "",
+            "name": "MermonkeyUpgrades"
           }
         ],
         "ignoreTowerForSelection": false,
@@ -536,6 +549,7 @@
         "useAirUnitHeight": false,
         "isTransformedTower": false,
         "cantBeStunned": false,
+        "cantBeFrozen": false,
         "_powerProTowerModel": null,
         "frontierId": -1,
         "towerSize": 0,
@@ -732,6 +746,7 @@
                   "bloonTag": "Moabs",
                   "extraAmount": 2,
                   "destroyProjectileIfPierceNotEnough": false,
+                  "bloonTags": null,
                   "collisionPass": -1,
                   "name": "CollideExtraPierceReductionModel_Moabs"
                 },
@@ -740,6 +755,7 @@
                   "bloonTag": "Ddt",
                   "extraAmount": 3,
                   "destroyProjectileIfPierceNotEnough": false,
+                  "bloonTags": null,
                   "collisionPass": -1,
                   "name": "CollideExtraPierceReductionModel_Ddt"
                 },
@@ -748,6 +764,7 @@
                   "bloonTag": "Bfb",
                   "extraAmount": 3,
                   "destroyProjectileIfPierceNotEnough": false,
+                  "bloonTags": null,
                   "collisionPass": -1,
                   "name": "CollideExtraPierceReductionModel_Bfb"
                 },
@@ -768,6 +785,7 @@
                   "bloonTag": "Bad",
                   "extraAmount": 3,
                   "destroyProjectileIfPierceNotEnough": false,
+                  "bloonTags": null,
                   "collisionPass": -1,
                   "name": "CollideExtraPierceReductionModel_Bad"
                 },
@@ -776,6 +794,7 @@
                   "bloonTag": "Zomg",
                   "extraAmount": 3,
                   "destroyProjectileIfPierceNotEnough": false,
+                  "bloonTags": null,
                   "collisionPass": -1,
                   "name": "CollideExtraPierceReductionModel_Zomg"
                 },
@@ -998,6 +1017,7 @@
                       "bloonTag": "Moabs",
                       "extraAmount": 2,
                       "destroyProjectileIfPierceNotEnough": false,
+                      "bloonTags": null,
                       "collisionPass": -1,
                       "name": "CollideExtraPierceReductionModel_Moabs"
                     },
@@ -1006,6 +1026,7 @@
                       "bloonTag": "Ddt",
                       "extraAmount": 3,
                       "destroyProjectileIfPierceNotEnough": false,
+                      "bloonTags": null,
                       "collisionPass": -1,
                       "name": "CollideExtraPierceReductionModel_Ddt"
                     },
@@ -1014,6 +1035,7 @@
                       "bloonTag": "Bfb",
                       "extraAmount": 3,
                       "destroyProjectileIfPierceNotEnough": false,
+                      "bloonTags": null,
                       "collisionPass": -1,
                       "name": "CollideExtraPierceReductionModel_Bfb"
                     },
@@ -1034,6 +1056,7 @@
                       "bloonTag": "Bad",
                       "extraAmount": 3,
                       "destroyProjectileIfPierceNotEnough": false,
+                      "bloonTags": null,
                       "collisionPass": -1,
                       "name": "CollideExtraPierceReductionModel_Bad"
                     },
@@ -1042,6 +1065,7 @@
                       "bloonTag": "Zomg",
                       "extraAmount": 3,
                       "destroyProjectileIfPierceNotEnough": false,
+                      "bloonTags": null,
                       "collisionPass": -1,
                       "name": "CollideExtraPierceReductionModel_Zomg"
                     },
@@ -1773,6 +1797,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1848,6 +1873,9 @@
           "path2MaxTier": 9999999,
           "path3MinTier": 2,
           "path3MaxTier": 9999999,
+          "forTowerIds": "",
+          "towerIds": null,
+          "TowerIds": [],
           "name": ""
         }
       ],

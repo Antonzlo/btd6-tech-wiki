@@ -193,6 +193,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -1259,6 +1260,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1920,6 +1922,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -2581,6 +2584,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -3242,6 +3246,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -3903,6 +3908,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -4564,6 +4570,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -4842,6 +4849,7 @@
                   "useAirUnitHeight": false,
                   "isTransformedTower": false,
                   "cantBeStunned": false,
+                  "cantBeFrozen": false,
                   "_powerProTowerModel": null,
                   "frontierId": -1,
                   "towerSize": 0,
@@ -4924,6 +4932,8 @@
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel, Assembly-CSharp",
                       "expireOnRoundComplete": false,
                       "expireOnDefeatScreen": false,
+                      "buffLocsName": "",
+                      "buffIconName": "",
                       "lifespan": 9999999.0,
                       "lifespanFrames": 0,
                       "rounds": 0,
@@ -5979,20 +5989,6 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel, Assembly-CSharp",
                 "speed": 150.0,
                 "speedFrames": 0.0,
-                "increaseMoabBloonWorth": true,
-                "multiplier": 1.0,
-                "additive": 0.0,
-                "increaseWorthTextEffectModel": {
-                  "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel, Assembly-CSharp",
-                  "assetId": {
-                    "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                    "guidRef": "80178409df24b3b479342ed73cffb63d",
-                    "AssetGUID": "80178409df24b3b479342ed73cffb63d"
-                  },
-                  "lifespan": 2.0,
-                  "displayFullPayout": true,
-                  "name": ""
-                },
                 "destroyBloonRadius": 6.0,
                 "displayAtEjectId": {
                   "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -6227,6 +6223,7 @@
           "additionalRotation": -90,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -6336,20 +6333,6 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel, Assembly-CSharp",
                 "speed": 150.0,
                 "speedFrames": 0.0,
-                "increaseMoabBloonWorth": true,
-                "multiplier": 1.0,
-                "additive": 0.0,
-                "increaseWorthTextEffectModel": {
-                  "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel, Assembly-CSharp",
-                  "assetId": {
-                    "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                    "guidRef": "80178409df24b3b479342ed73cffb63d",
-                    "AssetGUID": "80178409df24b3b479342ed73cffb63d"
-                  },
-                  "lifespan": 2.0,
-                  "displayFullPayout": true,
-                  "name": ""
-                },
                 "destroyBloonRadius": 6.0,
                 "displayAtEjectId": {
                   "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -6584,6 +6567,7 @@
           "additionalRotation": -90,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -6693,20 +6677,6 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel, Assembly-CSharp",
                 "speed": 150.0,
                 "speedFrames": 0.0,
-                "increaseMoabBloonWorth": true,
-                "multiplier": 1.0,
-                "additive": 0.0,
-                "increaseWorthTextEffectModel": {
-                  "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel, Assembly-CSharp",
-                  "assetId": {
-                    "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                    "guidRef": "80178409df24b3b479342ed73cffb63d",
-                    "AssetGUID": "80178409df24b3b479342ed73cffb63d"
-                  },
-                  "lifespan": 2.0,
-                  "displayFullPayout": true,
-                  "name": ""
-                },
                 "destroyBloonRadius": 6.0,
                 "displayAtEjectId": {
                   "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -6941,6 +6911,7 @@
           "additionalRotation": -90,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -7050,20 +7021,6 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel, Assembly-CSharp",
                 "speed": 150.0,
                 "speedFrames": 0.0,
-                "increaseMoabBloonWorth": true,
-                "multiplier": 1.0,
-                "additive": 0.0,
-                "increaseWorthTextEffectModel": {
-                  "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel, Assembly-CSharp",
-                  "assetId": {
-                    "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                    "guidRef": "80178409df24b3b479342ed73cffb63d",
-                    "AssetGUID": "80178409df24b3b479342ed73cffb63d"
-                  },
-                  "lifespan": 2.0,
-                  "displayFullPayout": true,
-                  "name": ""
-                },
                 "destroyBloonRadius": 6.0,
                 "displayAtEjectId": {
                   "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -7298,6 +7255,7 @@
           "additionalRotation": -90,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -7407,20 +7365,6 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel, Assembly-CSharp",
                 "speed": 150.0,
                 "speedFrames": 0.0,
-                "increaseMoabBloonWorth": true,
-                "multiplier": 1.0,
-                "additive": 0.0,
-                "increaseWorthTextEffectModel": {
-                  "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel, Assembly-CSharp",
-                  "assetId": {
-                    "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                    "guidRef": "80178409df24b3b479342ed73cffb63d",
-                    "AssetGUID": "80178409df24b3b479342ed73cffb63d"
-                  },
-                  "lifespan": 2.0,
-                  "displayFullPayout": true,
-                  "name": ""
-                },
                 "destroyBloonRadius": 6.0,
                 "displayAtEjectId": {
                   "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -7655,6 +7599,7 @@
           "additionalRotation": -90,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -7764,20 +7709,6 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel, Assembly-CSharp",
                 "speed": 150.0,
                 "speedFrames": 0.0,
-                "increaseMoabBloonWorth": true,
-                "multiplier": 1.0,
-                "additive": 0.0,
-                "increaseWorthTextEffectModel": {
-                  "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel, Assembly-CSharp",
-                  "assetId": {
-                    "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                    "guidRef": "80178409df24b3b479342ed73cffb63d",
-                    "AssetGUID": "80178409df24b3b479342ed73cffb63d"
-                  },
-                  "lifespan": 2.0,
-                  "displayFullPayout": true,
-                  "name": ""
-                },
                 "destroyBloonRadius": 6.0,
                 "displayAtEjectId": {
                   "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -8012,6 +7943,7 @@
           "additionalRotation": -90,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -8121,20 +8053,6 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel, Assembly-CSharp",
                 "speed": 150.0,
                 "speedFrames": 0.0,
-                "increaseMoabBloonWorth": true,
-                "multiplier": 1.0,
-                "additive": 0.0,
-                "increaseWorthTextEffectModel": {
-                  "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel, Assembly-CSharp",
-                  "assetId": {
-                    "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                    "guidRef": "80178409df24b3b479342ed73cffb63d",
-                    "AssetGUID": "80178409df24b3b479342ed73cffb63d"
-                  },
-                  "lifespan": 2.0,
-                  "displayFullPayout": true,
-                  "name": ""
-                },
                 "destroyBloonRadius": 6.0,
                 "displayAtEjectId": {
                   "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -8369,6 +8287,7 @@
           "additionalRotation": -90,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -8478,20 +8397,6 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel, Assembly-CSharp",
                 "speed": 150.0,
                 "speedFrames": 0.0,
-                "increaseMoabBloonWorth": true,
-                "multiplier": 1.0,
-                "additive": 0.0,
-                "increaseWorthTextEffectModel": {
-                  "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel, Assembly-CSharp",
-                  "assetId": {
-                    "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                    "guidRef": "80178409df24b3b479342ed73cffb63d",
-                    "AssetGUID": "80178409df24b3b479342ed73cffb63d"
-                  },
-                  "lifespan": 2.0,
-                  "displayFullPayout": true,
-                  "name": ""
-                },
                 "destroyBloonRadius": 6.0,
                 "displayAtEjectId": {
                   "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -8726,6 +8631,7 @@
           "additionalRotation": -90,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -8835,20 +8741,6 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel, Assembly-CSharp",
                 "speed": 150.0,
                 "speedFrames": 0.0,
-                "increaseMoabBloonWorth": true,
-                "multiplier": 1.0,
-                "additive": 0.0,
-                "increaseWorthTextEffectModel": {
-                  "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel, Assembly-CSharp",
-                  "assetId": {
-                    "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                    "guidRef": "80178409df24b3b479342ed73cffb63d",
-                    "AssetGUID": "80178409df24b3b479342ed73cffb63d"
-                  },
-                  "lifespan": 2.0,
-                  "displayFullPayout": true,
-                  "name": ""
-                },
                 "destroyBloonRadius": 6.0,
                 "displayAtEjectId": {
                   "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -9083,6 +8975,7 @@
           "additionalRotation": -90,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -9192,20 +9085,6 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel, Assembly-CSharp",
                 "speed": 150.0,
                 "speedFrames": 0.0,
-                "increaseMoabBloonWorth": true,
-                "multiplier": 1.0,
-                "additive": 0.0,
-                "increaseWorthTextEffectModel": {
-                  "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel, Assembly-CSharp",
-                  "assetId": {
-                    "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                    "guidRef": "80178409df24b3b479342ed73cffb63d",
-                    "AssetGUID": "80178409df24b3b479342ed73cffb63d"
-                  },
-                  "lifespan": 2.0,
-                  "displayFullPayout": true,
-                  "name": ""
-                },
                 "destroyBloonRadius": 6.0,
                 "displayAtEjectId": {
                   "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -9440,6 +9319,7 @@
           "additionalRotation": -90,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -9620,20 +9500,6 @@
                         "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel, Assembly-CSharp",
                         "speed": 150.0,
                         "speedFrames": 0.0,
-                        "increaseMoabBloonWorth": false,
-                        "multiplier": 2.0,
-                        "additive": 0.0,
-                        "increaseWorthTextEffectModel": {
-                          "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel, Assembly-CSharp",
-                          "assetId": {
-                            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                            "guidRef": "80178409df24b3b479342ed73cffb63d",
-                            "AssetGUID": "80178409df24b3b479342ed73cffb63d"
-                          },
-                          "lifespan": 2.0,
-                          "displayFullPayout": true,
-                          "name": ""
-                        },
                         "destroyBloonRadius": 6.0,
                         "displayAtEjectId": {
                           "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -9868,6 +9734,7 @@
                   "additionalRotation": -90,
                   "rotateTower": false,
                   "useMainAttackRotation": false,
+                  "ignoreMainAttackIfPaused": false,
                   "name": ""
                 },
                 {

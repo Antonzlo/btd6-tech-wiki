@@ -162,6 +162,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -1120,6 +1121,8 @@
       "bloonTag": "",
       "bloonTags": [],
       "inclusive": false,
+      "restrictToConeAngle": 0.0,
+      "followAirUnit": false,
       "name": ""
     },
     {

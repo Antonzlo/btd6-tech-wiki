@@ -182,6 +182,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -524,6 +525,7 @@
                 "multiplier": 0.25,
                 "chance": 0.0,
                 "dontRemoveOnBloonDegrade": false,
+                "checkFilterBeforeApplying": false,
                 "Lifespan": 18.0,
                 "Multiplier": 0.25,
                 "overlayType": "GlueDissolve",
@@ -676,6 +678,7 @@
                       "multiplier": 0.25,
                       "chance": 0.0,
                       "dontRemoveOnBloonDegrade": false,
+                      "checkFilterBeforeApplying": false,
                       "Lifespan": 18.0,
                       "Multiplier": 0.25,
                       "overlayType": "GlueDissolve",
@@ -889,7 +892,7 @@
                               },
                               {
                                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
-                                "damage": 15.0,
+                                "damage": 10.0,
                                 "maxDamage": 0.0,
                                 "distributeToChildren": true,
                                 "overrideDistributeBlocker": false,
@@ -898,7 +901,7 @@
                                 "immuneBloonPropertiesOriginal": 0,
                                 "ignoreImmunityDestroy": false,
                                 "ignoreDamageMultipliers": false,
-                                "CappedDamage": 15.0,
+                                "CappedDamage": 10.0,
                                 "collisionPass": 0,
                                 "name": "DamageModel_Linger_"
                               },
@@ -1206,7 +1209,7 @@
                         },
                         {
                           "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
-                          "damage": 15.0,
+                          "damage": 10.0,
                           "maxDamage": 0.0,
                           "distributeToChildren": true,
                           "overrideDistributeBlocker": false,
@@ -1215,7 +1218,7 @@
                           "immuneBloonPropertiesOriginal": 0,
                           "ignoreImmunityDestroy": false,
                           "ignoreDamageMultipliers": false,
-                          "CappedDamage": 15.0,
+                          "CappedDamage": 10.0,
                           "collisionPass": 0,
                           "name": "DamageModel_Linger_"
                         },
@@ -1366,6 +1369,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {

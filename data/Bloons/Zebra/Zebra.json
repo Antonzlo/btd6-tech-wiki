@@ -1,6 +1,5 @@
 {
   "$type": "Il2CppAssets.Scripts.Models.Bloons.BloonModel, Assembly-CSharp",
-  "bloonProperties": 6,
   "id": "Zebra",
   "baseId": "Zebra",
   "display": {
@@ -124,6 +123,7 @@
   ],
   "damageDisplayStates": [],
   "collisionGroup": null,
+  "bloonProperties": 6,
   "depletionEffects": [],
   "isMoab": false,
   "isBoss": false,

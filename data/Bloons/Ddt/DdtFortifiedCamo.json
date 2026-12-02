@@ -1,6 +1,5 @@
 {
   "$type": "Il2CppAssets.Scripts.Models.Bloons.BloonModel, Assembly-CSharp",
-  "bloonProperties": 3,
   "id": "DdtFortifiedCamo",
   "baseId": "Ddt",
   "display": {
@@ -240,6 +239,7 @@
     ],
     "name": ""
   },
+  "bloonProperties": 3,
   "depletionEffects": [
     {
       "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",

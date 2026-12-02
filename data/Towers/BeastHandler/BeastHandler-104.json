@@ -175,6 +175,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -400,6 +401,7 @@
         "useAirUnitHeight": false,
         "isTransformedTower": false,
         "cantBeStunned": false,
+        "cantBeFrozen": false,
         "_powerProTowerModel": null,
         "frontierId": -1,
         "towerSize": 0,
@@ -1083,6 +1085,7 @@
                 "additionalRotation": 0,
                 "rotateTower": true,
                 "useMainAttackRotation": true,
+                "ignoreMainAttackIfPaused": false,
                 "name": ""
               },
               {
@@ -1207,6 +1210,7 @@
             "additionalRotation": 0,
             "rotateTower": true,
             "useMainAttackRotation": false,
+            "ignoreMainAttackIfPaused": false,
             "name": ""
           }
         ],
@@ -1375,6 +1379,7 @@
         "useAirUnitHeight": false,
         "isTransformedTower": false,
         "cantBeStunned": false,
+        "cantBeFrozen": false,
         "_powerProTowerModel": null,
         "frontierId": -1,
         "towerSize": 0,
@@ -2643,6 +2648,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -2726,6 +2732,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         }
       ],
@@ -2789,6 +2796,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         }
       ],

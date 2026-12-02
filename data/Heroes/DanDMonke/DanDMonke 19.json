@@ -242,6 +242,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": true,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -773,7 +774,7 @@
             },
             "id": "BaseProjectile",
             "maxPierce": 0.0,
-            "pierce": 10.0,
+            "pierce": 8.0,
             "scale": 1.0,
             "ignoreBlockers": false,
             "usePointCollisionWithBloons": false,
@@ -897,7 +898,7 @@
             "saveId": null,
             "displayModel": null,
             "cantCreateSubProjectiles": false,
-            "CappedPierce": 10.0,
+            "CappedPierce": 8.0,
             "name": "ProjectileModel_BaseProjectile"
           },
           "fireWithoutTarget": false,
@@ -914,7 +915,7 @@
                 },
                 "id": "DistractionProjectile",
                 "maxPierce": 0.0,
-                "pierce": 10.0,
+                "pierce": 8.0,
                 "scale": 1.0,
                 "ignoreBlockers": true,
                 "usePointCollisionWithBloons": false,
@@ -986,6 +987,7 @@
                       "Bad"
                     ],
                     "tagInclusive": true,
+                    "constantSpeed": 0.0,
                     "overlayType": "",
                     "collisionPass": 0,
                     "name": ""
@@ -1047,7 +1049,7 @@
                 "saveId": null,
                 "displayModel": null,
                 "cantCreateSubProjectiles": false,
-                "CappedPierce": 10.0,
+                "CappedPierce": 8.0,
                 "name": "ProjectileModel_DistractionProjectile"
               },
               "emissionModel": {
@@ -1055,9 +1057,9 @@
                 "behaviors": null,
                 "name": ""
               },
-              "interval": 4,
+              "interval": 5,
               "alternateAnimation": -1,
-              "priority": 0,
+              "priority": 3,
               "name": "AlternateProjectileModel_Distraction"
             },
             {
@@ -1108,6 +1110,7 @@
                       "Bad"
                     ],
                     "tagInclusive": true,
+                    "constantSpeed": 0.0,
                     "overlayType": "",
                     "collisionPass": 0,
                     "name": ""
@@ -1256,7 +1259,7 @@
               },
               "interval": 24,
               "alternateAnimation": 8,
-              "priority": 2,
+              "priority": 4,
               "name": "AlternateProjectileModel_Taunt"
             },
             {
@@ -1270,7 +1273,7 @@
                 },
                 "id": "BaseProjectile",
                 "maxPierce": 0.0,
-                "pierce": 10.0,
+                "pierce": 8.0,
                 "scale": 1.0,
                 "ignoreBlockers": false,
                 "usePointCollisionWithBloons": false,
@@ -1394,7 +1397,7 @@
                 "saveId": null,
                 "displayModel": null,
                 "cantCreateSubProjectiles": false,
-                "CappedPierce": 10.0,
+                "CappedPierce": 8.0,
                 "name": "ProjectileModel_BaseProjectile"
               },
               "emissionModel": {
@@ -1404,11 +1407,11 @@
                 "initialFireEffectModel": null,
                 "initialFireDelay": 0.0,
                 "behaviors": null,
-                "name": "EmissionOverTimeModel_FlurryEmission"
+                "name": "EmissionOverTimeModel_FlurryEmission1"
               },
               "interval": 2,
               "alternateAnimation": 3,
-              "priority": 0,
+              "priority": 1,
               "name": "AlternateProjectileModel_Flurry1"
             },
             {
@@ -1422,7 +1425,7 @@
                 },
                 "id": "BaseProjectile",
                 "maxPierce": 0.0,
-                "pierce": 10.0,
+                "pierce": 8.0,
                 "scale": 1.0,
                 "ignoreBlockers": false,
                 "usePointCollisionWithBloons": false,
@@ -1546,7 +1549,7 @@
                 "saveId": null,
                 "displayModel": null,
                 "cantCreateSubProjectiles": false,
-                "CappedPierce": 10.0,
+                "CappedPierce": 8.0,
                 "name": "ProjectileModel_BaseProjectile"
               },
               "emissionModel": {
@@ -1560,7 +1563,7 @@
               },
               "interval": 3,
               "alternateAnimation": 3,
-              "priority": 0,
+              "priority": 2,
               "name": "AlternateProjectileModel_Flurry2"
             },
             {
@@ -1688,6 +1691,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -2247,7 +2251,7 @@
             "ignoreTowerForSelection": false,
             "footprint": {
               "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.CircleFootprintModel, Assembly-CSharp",
-              "radius": 7.0,
+              "radius": 8.0,
               "doesntBlockTowerPlacement": false,
               "ignoresPlacementCheck": false,
               "ignoresTowerOverlap": false,
@@ -2345,6 +2349,7 @@
             "useAirUnitHeight": false,
             "isTransformedTower": true,
             "cantBeStunned": true,
+            "cantBeFrozen": false,
             "_powerProTowerModel": null,
             "frontierId": -1,
             "towerSize": 0,
@@ -3357,6 +3362,7 @@
                               "speedMultiplier": 4.0,
                               "tagFilter": [],
                               "tagInclusive": false,
+                              "constantSpeed": 0.0,
                               "overlayType": "",
                               "collisionPass": 0,
                               "name": ""
@@ -3546,7 +3552,7 @@
                         "name": ""
                       }
                     ],
-                    "rate": 0.75,
+                    "rate": 0.65,
                     "rateFrames": 0,
                     "useAttackPosition": false,
                     "startInCooldown": false,
@@ -3556,7 +3562,7 @@
                     "storeTargetOnAnimationStart": false,
                     "isStunned": false,
                     "modelName": "Weapon",
-                    "Rate": 0.75,
+                    "Rate": 0.65,
                     "UseThrowMarker": true,
                     "name": "WeaponModel_Weapon"
                   }
@@ -3570,6 +3576,7 @@
                     "additionalRotation": 0,
                     "rotateTower": true,
                     "useMainAttackRotation": false,
+                    "ignoreMainAttackIfPaused": false,
                     "name": ""
                   },
                   {
@@ -3809,6 +3816,7 @@
                     "additionalRotation": 0,
                     "rotateTower": true,
                     "useMainAttackRotation": false,
+                    "ignoreMainAttackIfPaused": false,
                     "name": ""
                   },
                   {
@@ -4482,6 +4490,7 @@
                           "multiplier": 0.0,
                           "chance": 0.0,
                           "dontRemoveOnBloonDegrade": false,
+                          "checkFilterBeforeApplying": false,
                           "Lifespan": 6.0,
                           "Multiplier": 0.0,
                           "overlayType": "",
@@ -4781,6 +4790,7 @@
                           "multiplier": 0.0,
                           "chance": 0.0,
                           "dontRemoveOnBloonDegrade": false,
+                          "checkFilterBeforeApplying": false,
                           "Lifespan": 3.0,
                           "Multiplier": 0.0,
                           "overlayType": "Stun",
@@ -4991,6 +5001,13 @@
                     "name": "CreateSoundOnAbilityModel_WarcryAbility"
                   },
                   {
+                    "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.BlockAbilityDuringAbilityModel, Assembly-CSharp",
+                    "abilityNames": [
+                      "LeapingSmash"
+                    ],
+                    "name": ""
+                  },
+                  {
                     "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.AbilityReduceCooldownOnLivesLostModel, Assembly-CSharp",
                     "reductionSeconds": 5.0,
                     "delaySeconds": 1.0,
@@ -5000,7 +5017,7 @@
                   {
                     "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.WarcryModel, Assembly-CSharp",
                     "targetRange": 9999999.0,
-                    "attackInterval": 0.1875,
+                    "attackInterval": 0.1625,
                     "maxDuration": 12.0,
                     "projectileTravelDistance": 79.35,
                     "projectileModel": {
@@ -5096,7 +5113,7 @@
                       "behaviors": null,
                       "name": ""
                     },
-                    "attackIntervalFrames": 11,
+                    "attackIntervalFrames": 9,
                     "maxDurationFrames": 720,
                     "name": ""
                   }
@@ -5126,12 +5143,12 @@
                 "cooldownSpeedScale": 0.0,
                 "animationOffset": 0.0,
                 "animationOffsetFrames": 0,
-                "cooldown": 60.0,
+                "cooldown": 45.0,
                 "cooldownFrames": 0,
                 "CooldownSpeedScale": 0.0,
                 "AnimationOffset": 0.0,
                 "IsPassive": false,
-                "Cooldown": 60.0,
+                "Cooldown": 45.0,
                 "name": "AbilityModel_WarcryAbility"
               },
               {
@@ -5182,6 +5199,7 @@
                           "speedMultiplier": 5.0,
                           "tagFilter": [],
                           "tagInclusive": false,
+                          "constantSpeed": 0.0,
                           "overlayType": "",
                           "collisionPass": 0,
                           "name": "WindModel_WindBloon"
@@ -5202,6 +5220,7 @@
                             "Moab"
                           ],
                           "tagInclusive": true,
+                          "constantSpeed": 0.0,
                           "overlayType": "",
                           "collisionPass": 0,
                           "name": "WindModel_WindMoab"
@@ -5222,6 +5241,7 @@
                             "Ddt"
                           ],
                           "tagInclusive": true,
+                          "constantSpeed": 0.0,
                           "overlayType": "",
                           "collisionPass": 0,
                           "name": "WindModel_WindDdt"
@@ -5242,6 +5262,7 @@
                             "Bfb"
                           ],
                           "tagInclusive": true,
+                          "constantSpeed": 0.0,
                           "overlayType": "",
                           "collisionPass": 0,
                           "name": "WindModel_WindBfb"
@@ -5262,6 +5283,7 @@
                             "Zomg"
                           ],
                           "tagInclusive": true,
+                          "constantSpeed": 0.0,
                           "overlayType": "",
                           "collisionPass": 0,
                           "name": "WindModel_WindZomg"
@@ -5271,6 +5293,7 @@
                           "bloonTag": "Moab",
                           "extraAmount": 4,
                           "destroyProjectileIfPierceNotEnough": false,
+                          "bloonTags": null,
                           "collisionPass": -1,
                           "name": "CollideExtraPierceReductionModel_PierceMoab"
                         },
@@ -5279,6 +5302,7 @@
                           "bloonTag": "Ddt",
                           "extraAmount": 5,
                           "destroyProjectileIfPierceNotEnough": false,
+                          "bloonTags": null,
                           "collisionPass": -1,
                           "name": "CollideExtraPierceReductionModel_PierceDdt"
                         },
@@ -5287,6 +5311,7 @@
                           "bloonTag": "Bfb",
                           "extraAmount": 6,
                           "destroyProjectileIfPierceNotEnough": false,
+                          "bloonTags": null,
                           "collisionPass": -1,
                           "name": "CollideExtraPierceReductionModel_PierceBfb"
                         },
@@ -5295,6 +5320,7 @@
                           "bloonTag": "Zomg",
                           "extraAmount": 19,
                           "destroyProjectileIfPierceNotEnough": false,
+                          "bloonTags": null,
                           "collisionPass": -1,
                           "name": "CollideExtraPierceReductionModel_PierceZomg"
                         },
@@ -5448,7 +5474,7 @@
                 "name": "DisplayModel_TowerDisplay"
               }
             ],
-            "radius": 7.0,
+            "radius": 8.0,
             "cachedThrowMarkerHeight": 0.0,
             "RadiusSquared": 0.0,
             "name": "MasquedMacaque 19"
@@ -5988,6 +6014,7 @@
                             "multiplier": 0.5,
                             "chance": 0.0,
                             "dontRemoveOnBloonDegrade": false,
+                            "checkFilterBeforeApplying": false,
                             "Lifespan": 12.0,
                             "Multiplier": 0.5,
                             "overlayType": "",
@@ -6209,6 +6236,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -6478,6 +6506,7 @@
           "mutatorId": "battlecry:damage",
           "isUnique": true,
           "range": 34.5,
+          "useTowerRange": true,
           "maxNumTowersModified": 9999999.0,
           "canAffectThisTower": true,
           "oneShotInRange": true,
@@ -6525,6 +6554,7 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ActivateNearbyOnLeakAbilitiesOnAbilityModel, Assembly-CSharp",
           "range": 34.5,
+          "useTowerRange": true,
           "name": "ActivateNearbyOnLeakAbilitiesOnAbilityModel_BattlecryBehaviors_"
         }
       ],
@@ -6673,6 +6703,7 @@
                 "multiplier": 0.0,
                 "chance": 0.0,
                 "dontRemoveOnBloonDegrade": false,
+                "checkFilterBeforeApplying": false,
                 "Lifespan": 3.0,
                 "Multiplier": 0.0,
                 "overlayType": "Stun",
@@ -6888,6 +6919,7 @@
                 "speedMultiplier": 5.0,
                 "tagFilter": [],
                 "tagInclusive": false,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": "WindModel_WindBloon"
@@ -6908,6 +6940,7 @@
                   "Moab"
                 ],
                 "tagInclusive": true,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": "WindModel_WindMoab"
@@ -6928,6 +6961,7 @@
                   "Ddt"
                 ],
                 "tagInclusive": true,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": "WindModel_WindDdt"
@@ -6948,6 +6982,7 @@
                   "Bfb"
                 ],
                 "tagInclusive": true,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": "WindModel_WindBfb"
@@ -6968,6 +7003,7 @@
                   "Zomg"
                 ],
                 "tagInclusive": true,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": "WindModel_WindZomg"
@@ -6977,6 +7013,7 @@
                 "bloonTag": "Moab",
                 "extraAmount": 4,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": "CollideExtraPierceReductionModel_PierceMoab"
               },
@@ -6985,6 +7022,7 @@
                 "bloonTag": "Ddt",
                 "extraAmount": 5,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": "CollideExtraPierceReductionModel_PierceDdt"
               },
@@ -6993,6 +7031,7 @@
                 "bloonTag": "Bfb",
                 "extraAmount": 6,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": "CollideExtraPierceReductionModel_PierceBfb"
               },
@@ -7001,6 +7040,7 @@
                 "bloonTag": "Zomg",
                 "extraAmount": 19,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": "CollideExtraPierceReductionModel_PierceZomg"
               },

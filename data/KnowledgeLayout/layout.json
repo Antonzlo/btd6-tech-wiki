@@ -582,7 +582,36 @@
       124.61539
     ],
     "icon": "HiValueMinesIcon",
-    "arrows": []
+    "arrows": [
+      {
+        "rect": [
+          8764.247,
+          116.6525,
+          13.292969,
+          43.889534
+        ],
+        "w": 13.292308,
+        "h": 43.88954,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": null
+      },
+      {
+        "rect": [
+          8764.247,
+          85.98462,
+          26.583984,
+          17.446152
+        ],
+        "w": 26.584616,
+        "h": 17.446154,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": "MonkeyKnowledgeArrow"
+      }
+    ]
   },
   {
     "id": "HardPress",
@@ -1114,6 +1143,48 @@
     "arrows": []
   },
   {
+    "id": "ExplosiveEntry",
+    "set": "Military",
+    "tier": 0,
+    "rect": [
+      3781.292,
+      715.29144,
+      124.615234,
+      124.61536
+    ],
+    "icon": "ExplosiveEntryIcon",
+    "arrows": [
+      {
+        "rect": [
+          3781.292,
+          641.9429,
+          13.29248,
+          40.649536
+        ],
+        "w": 13.292308,
+        "h": 40.64954,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": null
+      },
+      {
+        "rect": [
+          3781.292,
+          614.35297,
+          26.584473,
+          17.446167
+        ],
+        "w": 26.58462,
+        "h": 17.446157,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": "MonkeyKnowledgeArrow"
+      }
+    ]
+  },
+  {
     "id": "ParagonOfPower",
     "set": "Support",
     "tier": 14,
@@ -1488,6 +1559,48 @@
     ],
     "icon": "WingmonkeyIcon",
     "arrows": []
+  },
+  {
+    "id": "MakeASplash",
+    "set": "Magic",
+    "tier": 0,
+    "rect": [
+      6697.2925,
+      364.7077,
+      124.615234,
+      124.61536
+    ],
+    "icon": "MakeASplashIcon",
+    "arrows": [
+      {
+        "rect": [
+          6697.2915,
+          206.92795,
+          13.291992,
+          215.30634
+        ],
+        "w": 13.292308,
+        "h": 215.30632,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": null
+      },
+      {
+        "rect": [
+          6697.2915,
+          90.55383,
+          26.58496,
+          17.446152
+        ],
+        "w": 26.584616,
+        "h": 17.446154,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": "MonkeyKnowledgeArrow"
+      }
+    ]
   },
   {
     "id": "CheapRangs",
@@ -2439,6 +2552,48 @@
     ]
   },
   {
+    "id": "CoralSharpening",
+    "set": "Magic",
+    "tier": 4,
+    "rect": [
+      6697.2925,
+      540,
+      124.615234,
+      124.61536
+    ],
+    "icon": "CoralSharpeningIcon",
+    "arrows": [
+      {
+        "rect": [
+          6697.2925,
+          436.98462,
+          26.58496,
+          17.446167
+        ],
+        "w": 26.58462,
+        "h": 17.446157,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": "MonkeyKnowledgeArrow"
+      },
+      {
+        "rect": [
+          6697.2925,
+          466.87567,
+          13.291992,
+          42.336
+        ],
+        "w": 13.292308,
+        "h": 42.336,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": null
+      }
+    ]
+  },
+  {
     "id": "CrossTheStreams",
     "set": "Military",
     "tier": 8,
@@ -2914,6 +3069,19 @@
     ]
   },
   {
+    "id": "SunsEnlighten",
+    "set": "Support",
+    "tier": 14,
+    "rect": [
+      9240.278,
+      13.707703,
+      124.615234,
+      124.61539
+    ],
+    "icon": "SunsEnlightenmentIcon",
+    "arrows": []
+  },
+  {
     "id": "QuadBurst",
     "set": "Military",
     "tier": 8,
@@ -3050,6 +3218,19 @@
       124.61539
     ],
     "icon": "BankDepositsIcon",
+    "arrows": []
+  },
+  {
+    "id": "Philosoraptors",
+    "set": "Support",
+    "tier": 3,
+    "rect": [
+      8917.71,
+      540,
+      124.615234,
+      124.61536
+    ],
+    "icon": "PhilosoraptorsIcon",
     "arrows": []
   },
   {
@@ -3204,6 +3385,48 @@
     ],
     "icon": "GrandPrixSpree",
     "arrows": []
+  },
+  {
+    "id": "TheOceansChosen",
+    "set": "Magic",
+    "tier": 0,
+    "rect": [
+      6697.2925,
+      14.123047,
+      124.615234,
+      124.61539
+    ],
+    "icon": "TheOceansChosenIcon",
+    "arrows": [
+      {
+        "rect": [
+          6563.123,
+          13.707703,
+          -220.1543,
+          13.292282
+        ],
+        "w": 13.292312,
+        "h": 220.15392,
+        "rot": 90,
+        "sx": 1,
+        "sy": 1,
+        "sprite": null
+      },
+      {
+        "rect": [
+          6445.985,
+          13.707703,
+          17.44629,
+          -26.584621
+        ],
+        "w": 26.584623,
+        "h": 17.44616,
+        "rot": 270,
+        "sx": 1,
+        "sy": 1,
+        "sprite": "MonkeyKnowledgeArrow"
+      }
+    ]
   },
   {
     "id": "MoreCash",
@@ -3429,6 +3652,90 @@
     ]
   },
   {
+    "id": "TheEarlyBird",
+    "set": "Support",
+    "tier": 0,
+    "rect": [
+      8917.71,
+      890.5851,
+      124.615234,
+      124.61536
+    ],
+    "icon": "TheEarlyBirdIcon",
+    "arrows": [
+      {
+        "rect": [
+          8917.71,
+          788.4005,
+          26.583984,
+          17.446167
+        ],
+        "w": 26.58462,
+        "h": 17.446157,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": "MonkeyKnowledgeArrow"
+      },
+      {
+        "rect": [
+          8917.71,
+          818.7236,
+          13.292969,
+          44.321533
+        ],
+        "w": 13.292308,
+        "h": 44.321537,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": null
+      }
+    ]
+  },
+  {
+    "id": "DegreesOfInsight",
+    "set": "Support",
+    "tier": 14,
+    "rect": [
+      8764.247,
+      14.123047,
+      124.615234,
+      124.61539
+    ],
+    "icon": "DegreesOfInsightIcon",
+    "arrows": [
+      {
+        "rect": [
+          8821.154,
+          14.123047,
+          -43.88867,
+          13.292305
+        ],
+        "w": 13.292312,
+        "h": 43.889553,
+        "rot": 90,
+        "sx": 1,
+        "sy": 1,
+        "sprite": null
+      },
+      {
+        "rect": [
+          8842.34,
+          14.123047,
+          -17.445312,
+          26.584618
+        ],
+        "w": 26.584623,
+        "h": 17.44616,
+        "rot": 90,
+        "sx": 1,
+        "sy": 1,
+        "sprite": "MonkeyKnowledgeArrow"
+      }
+    ]
+  },
+  {
     "id": "BigBloonSabotage",
     "set": "Military",
     "tier": 14,
@@ -3442,6 +3749,19 @@
     "arrows": []
   },
   {
+    "id": "ComortaratedStrike",
+    "set": "Military",
+    "tier": 0,
+    "rect": [
+      3781.292,
+      14.122253,
+      124.615234,
+      124.61539
+    ],
+    "icon": "ComortarartedStrikeIcon",
+    "arrows": []
+  },
+  {
     "id": "GlobalAbilityCooldowns",
     "set": "Support",
     "tier": 8,
@@ -3452,7 +3772,36 @@
       124.61539
     ],
     "icon": "GlobalAbilityCooldownsIcon",
-    "arrows": []
+    "arrows": [
+      {
+        "rect": [
+          9240.278,
+          116.6525,
+          13.292969,
+          43.889534
+        ],
+        "w": 13.292308,
+        "h": 43.88954,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": null
+      },
+      {
+        "rect": [
+          9240.278,
+          85.98462,
+          26.583984,
+          17.446152
+        ],
+        "w": 26.584616,
+        "h": 17.446154,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": "MonkeyKnowledgeArrow"
+      }
+    ]
   },
   {
     "id": "MasterDefender",
@@ -3815,6 +4164,34 @@
         "sx": 1,
         "sy": 1,
         "sprite": null
+      },
+      {
+        "rect": [
+          8995.616,
+          540,
+          17.445312,
+          -26.584595
+        ],
+        "w": 26.584623,
+        "h": 17.44616,
+        "rot": 270,
+        "sx": 1,
+        "sy": 1,
+        "sprite": "MonkeyKnowledgeArrow"
+      },
+      {
+        "rect": [
+          9020.539,
+          540,
+          44.322266,
+          -13.292358
+        ],
+        "w": 13.292312,
+        "h": 44.321552,
+        "rot": 270,
+        "sx": 1,
+        "sy": 1,
+        "sprite": null
       }
     ]
   },
@@ -3913,7 +4290,36 @@
       124.61539
     ],
     "icon": "BudgetBatteryIcon",
-    "arrows": []
+    "arrows": [
+      {
+        "rect": [
+          3787.938,
+          116.06592,
+          13.29248,
+          40.649536
+        ],
+        "w": 13.292308,
+        "h": 40.64954,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": null
+      },
+      {
+        "rect": [
+          3787.938,
+          88.476105,
+          26.584473,
+          17.446152
+        ],
+        "w": 26.58462,
+        "h": 17.446157,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": "MonkeyKnowledgeArrow"
+      }
+    ]
   },
   {
     "id": "HotMagic",
@@ -4470,6 +4876,48 @@
         "sx": 1,
         "sy": 1,
         "sprite": "MonkeyKnowledgeArrow"
+      }
+    ]
+  },
+  {
+    "id": "LaserBeamSharks",
+    "set": "Support",
+    "tier": 0,
+    "rect": [
+      8917.71,
+      715.2922,
+      124.615234,
+      124.61536
+    ],
+    "icon": "LaserBeamSharkIcon",
+    "arrows": [
+      {
+        "rect": [
+          8917.71,
+          613.10754,
+          26.583984,
+          17.446167
+        ],
+        "w": 26.58462,
+        "h": 17.446157,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": "MonkeyKnowledgeArrow"
+      },
+      {
+        "rect": [
+          8917.71,
+          643.4306,
+          13.292969,
+          44.321533
+        ],
+        "w": 13.292308,
+        "h": 44.321537,
+        "rot": 0,
+        "sx": 1,
+        "sy": 1,
+        "sprite": null
       }
     ]
   },
@@ -5778,6 +6226,19 @@
       124.61517
     ],
     "icon": "SupaThriveIcon",
+    "arrows": []
+  },
+  {
+    "id": "UnitedInOurDifferences",
+    "set": "Support",
+    "tier": 20,
+    "rect": [
+      8764.247,
+      -161.16925,
+      124.615234,
+      124.61539
+    ],
+    "icon": "UnitedInOurDifferencesIcon",
     "arrows": []
   },
   {

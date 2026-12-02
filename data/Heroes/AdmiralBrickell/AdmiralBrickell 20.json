@@ -242,6 +242,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -978,6 +979,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1187,7 +1189,7 @@
                           },
                           {
                             "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
-                            "damage": 22.0,
+                            "damage": 18.0,
                             "maxDamage": 0.0,
                             "distributeToChildren": true,
                             "overrideDistributeBlocker": false,
@@ -1196,7 +1198,7 @@
                             "immuneBloonPropertiesOriginal": 0,
                             "ignoreImmunityDestroy": false,
                             "ignoreDamageMultipliers": false,
-                            "CappedDamage": 22.0,
+                            "CappedDamage": 18.0,
                             "collisionPass": 0,
                             "name": "DamageModel_SeaMineSeeking_"
                           },
@@ -1227,7 +1229,7 @@
                               "behaviors": [
                                 {
                                   "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
-                                  "damage": 22.0,
+                                  "damage": 18.0,
                                   "maxDamage": 0.0,
                                   "distributeToChildren": true,
                                   "overrideDistributeBlocker": false,
@@ -1236,7 +1238,7 @@
                                   "immuneBloonPropertiesOriginal": 0,
                                   "ignoreImmunityDestroy": false,
                                   "ignoreDamageMultipliers": false,
-                                  "CappedDamage": 22.0,
+                                  "CappedDamage": 18.0,
                                   "collisionPass": 0,
                                   "name": "DamageModel_Explosion_"
                                 },
@@ -2462,6 +2464,7 @@
                             "multiplier": 0.0,
                             "chance": 0.0,
                             "dontRemoveOnBloonDegrade": false,
+                            "checkFilterBeforeApplying": false,
                             "Lifespan": 10.0,
                             "Multiplier": 0.0,
                             "overlayType": "Stun",
@@ -2473,6 +2476,7 @@
                             "bloonTag": "Moabs",
                             "extraAmount": 1,
                             "destroyProjectileIfPierceNotEnough": false,
+                            "bloonTags": null,
                             "collisionPass": -1,
                             "name": ""
                           },
@@ -2964,6 +2968,7 @@
             "useAirUnitHeight": false,
             "isTransformedTower": false,
             "cantBeStunned": false,
+            "cantBeFrozen": false,
             "_powerProTowerModel": null,
             "frontierId": -1,
             "towerSize": 0,
@@ -3060,12 +3065,12 @@
       "cooldownSpeedScale": 0.0,
       "animationOffset": 0.0,
       "animationOffsetFrames": 0,
-      "cooldown": 40.0,
+      "cooldown": 50.0,
       "cooldownFrames": 0,
       "CooldownSpeedScale": 0.0,
       "AnimationOffset": 0.0,
       "IsPassive": false,
-      "Cooldown": 40.0,
+      "Cooldown": 50.0,
       "name": "AbilityModel_SecondAbility"
     },
     {
@@ -3087,9 +3092,9 @@
       "isCustomRadius": false,
       "customRadius": 0.0,
       "appliesToOwningTower": false,
-      "showBuffIcon": false,
-      "buffLocsName": "",
-      "buffIconName": "",
+      "showBuffIcon": true,
+      "buffLocsName": "BuffIconBrickell",
+      "buffIconName": "BuffIconBrickell",
       "maxStackSize": 0,
       "onlyShowBuffIfMutated": false,
       "onlyAffectParagon": false,

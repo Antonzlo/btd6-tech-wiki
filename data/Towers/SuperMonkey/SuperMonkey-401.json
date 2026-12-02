@@ -201,6 +201,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -586,6 +587,7 @@
                 "speedMultiplier": 1.0,
                 "tagFilter": [],
                 "tagInclusive": false,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": ""
@@ -735,6 +737,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -745,29 +748,34 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -3888,6 +3896,7 @@
                         "useAirUnitHeight": false,
                         "isTransformedTower": false,
                         "cantBeStunned": false,
+                        "cantBeFrozen": false,
                         "_powerProTowerModel": null,
                         "frontierId": -1,
                         "towerSize": 0,
@@ -5294,6 +5303,7 @@
                         "useAirUnitHeight": false,
                         "isTransformedTower": false,
                         "cantBeStunned": false,
+                        "cantBeFrozen": false,
                         "_powerProTowerModel": null,
                         "frontierId": -1,
                         "towerSize": 0,
@@ -6900,6 +6910,7 @@
                       "speedMultiplier": 1.0,
                       "tagFilter": [],
                       "tagInclusive": false,
+                      "constantSpeed": 0.0,
                       "overlayType": "",
                       "collisionPass": 0,
                       "name": ""
@@ -8002,6 +8013,7 @@
                       "speedMultiplier": 1.0,
                       "tagFilter": [],
                       "tagInclusive": false,
+                      "constantSpeed": 0.0,
                       "overlayType": "",
                       "collisionPass": 0,
                       "name": ""
@@ -8081,6 +8093,7 @@
                       "bloonTag": "Bfb",
                       "extraAmount": 4,
                       "destroyProjectileIfPierceNotEnough": false,
+                      "bloonTags": null,
                       "collisionPass": -1,
                       "name": "CollideExtraPierceReductionModel_Bfb"
                     },
@@ -8089,6 +8102,7 @@
                       "bloonTag": "Ddt",
                       "extraAmount": 4,
                       "destroyProjectileIfPierceNotEnough": false,
+                      "bloonTags": null,
                       "collisionPass": -1,
                       "name": "CollideExtraPierceReductionModel_Ddt"
                     },
@@ -9560,6 +9574,7 @@
                         "useAirUnitHeight": false,
                         "isTransformedTower": false,
                         "cantBeStunned": false,
+                        "cantBeFrozen": false,
                         "_powerProTowerModel": null,
                         "frontierId": -1,
                         "towerSize": 0,
@@ -9642,6 +9657,8 @@
                             "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel, Assembly-CSharp",
                             "expireOnRoundComplete": false,
                             "expireOnDefeatScreen": false,
+                            "buffLocsName": "",
+                            "buffIconName": "",
                             "lifespan": 65.0,
                             "lifespanFrames": 0,
                             "rounds": 0,
@@ -9907,6 +9924,7 @@
                                 "additionalRotation": 0,
                                 "rotateTower": true,
                                 "useMainAttackRotation": false,
+                                "ignoreMainAttackIfPaused": false,
                                 "name": ""
                               },
                               {
@@ -10184,7 +10202,7 @@
                 "guidRef": "80178409df24b3b479342ed73cffb63d",
                 "AssetGUID": "80178409df24b3b479342ed73cffb63d"
               },
-              "distributeCash": true,
+              "distributeCash": false,
               "name": ""
             }
           ],
@@ -10212,17 +10230,34 @@
           "lifespanFrames": 0,
           "behaviors": [
             {
-              "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.BonusCashZoneModel, Assembly-CSharp",
-              "multiplier": 1.5,
-              "stackName": "TempleBonusCash",
-              "groupName": "Temple",
-              "stackLimit": 1,
-              "name": "BonusCashZoneModel_BonusCashZone"
+              "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.AddBehaviorToTowerSupportModel, Assembly-CSharp",
+              "behaviors": [
+                {
+                  "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.CashIncreaseModel, Assembly-CSharp",
+                  "increase": 0.0,
+                  "multiplier": 0.5,
+                  "allowDoubleCash": true,
+                  "name": "CashIncreaseModel_BonusCashMinor"
+                }
+              ],
+              "mutationId": "TempleBonusCash",
+              "filters": null,
+              "isGlobal": false,
+              "isCustomRadius": false,
+              "customRadius": 0.0,
+              "appliesToOwningTower": true,
+              "showBuffIcon": false,
+              "buffLocsName": "",
+              "buffIconName": "",
+              "maxStackSize": 0,
+              "onlyShowBuffIfMutated": false,
+              "onlyAffectParagon": false,
+              "name": "AddBehaviorToTowerSupportModel_BonusCashZone_BonusCashZoneMinor"
             }
           ],
           "mutationId": "TempleSupport4a",
           "conditionalId": null,
-          "name": "AddBehaviorToTowerMutatorModel_15001_"
+          "name": "AddBehaviorToTowerMutatorModel_15001_BonusCashZone"
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Mutators.AddBehaviorToTowerMutatorModel, Assembly-CSharp",
@@ -10239,7 +10274,7 @@
                 "guidRef": "80178409df24b3b479342ed73cffb63d",
                 "AssetGUID": "80178409df24b3b479342ed73cffb63d"
               },
-              "distributeCash": true,
+              "distributeCash": false,
               "name": ""
             }
           ],
@@ -10318,6 +10353,7 @@
               "upgradeId": "",
               "dontAffectOthersInCoop": false,
               "isGlobal": false,
+              "filters": null,
               "buffLocsName": "SuperMonkeyTemple",
               "buffIconName": "BuffIconTempleSunGod4xx",
               "maxStackSize": 1,
@@ -10491,7 +10527,7 @@
                 "guidRef": "80178409df24b3b479342ed73cffb63d",
                 "AssetGUID": "80178409df24b3b479342ed73cffb63d"
               },
-              "distributeCash": true,
+              "distributeCash": false,
               "name": ""
             }
           ],
@@ -10526,6 +10562,7 @@
               "upgradeId": "",
               "dontAffectOthersInCoop": false,
               "isGlobal": false,
+              "filters": null,
               "buffLocsName": "SuperMonkeyTemple",
               "buffIconName": "BuffIconTempleSunGod4xx",
               "maxStackSize": 1,

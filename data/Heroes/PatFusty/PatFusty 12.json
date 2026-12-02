@@ -224,6 +224,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -856,7 +857,7 @@
                         "Ceramic"
                       ],
                       "damageMultiplier": 1.0,
-                      "damageAddative": 2.0,
+                      "damageAddative": 4.0,
                       "mustIncludeAllTags": false,
                       "applyOverMaxDamage": false,
                       "ignoreTag": false,
@@ -909,6 +910,7 @@
                       "multiplier": 0.0,
                       "chance": 0.0,
                       "dontRemoveOnBloonDegrade": false,
+                      "checkFilterBeforeApplying": false,
                       "Lifespan": 0.3,
                       "Multiplier": 0.0,
                       "overlayType": "Stun",
@@ -994,7 +996,7 @@
                   "Ceramic"
                 ],
                 "damageMultiplier": 1.0,
-                "damageAddative": 2.0,
+                "damageAddative": 4.0,
                 "mustIncludeAllTags": false,
                 "applyOverMaxDamage": false,
                 "ignoreTag": false,
@@ -1254,7 +1256,7 @@
                             "Ceramic"
                           ],
                           "damageMultiplier": 1.0,
-                          "damageAddative": 2.0,
+                          "damageAddative": 4.0,
                           "mustIncludeAllTags": false,
                           "applyOverMaxDamage": false,
                           "ignoreTag": false,
@@ -1307,6 +1309,7 @@
                           "multiplier": 0.0,
                           "chance": 0.0,
                           "dontRemoveOnBloonDegrade": false,
+                          "checkFilterBeforeApplying": false,
                           "Lifespan": 0.3,
                           "Multiplier": 0.0,
                           "overlayType": "Stun",
@@ -1494,6 +1497,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1841,6 +1845,7 @@
                         "multiplier": 0.0,
                         "chance": 0.0,
                         "dontRemoveOnBloonDegrade": false,
+                        "checkFilterBeforeApplying": false,
                         "Lifespan": 6.0,
                         "Multiplier": 0.0,
                         "overlayType": "Stun",
@@ -2004,6 +2009,7 @@
                   "additionalRotation": 0,
                   "rotateTower": true,
                   "useMainAttackRotation": false,
+                  "ignoreMainAttackIfPaused": false,
                   "name": ""
                 },
                 {

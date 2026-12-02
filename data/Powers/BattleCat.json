@@ -165,6 +165,7 @@
     "useAirUnitHeight": false,
     "isTransformedTower": false,
     "cantBeStunned": false,
+    "cantBeFrozen": false,
     "_powerProTowerModel": null,
     "frontierId": -1,
     "towerSize": 0,
@@ -703,6 +704,7 @@
             "additionalRotation": 0,
             "rotateTower": true,
             "useMainAttackRotation": false,
+            "ignoreMainAttackIfPaused": false,
             "name": ""
           },
           {
@@ -1032,6 +1034,7 @@
                                 "multiplier": 0.5,
                                 "chance": 0.0,
                                 "dontRemoveOnBloonDegrade": false,
+                                "checkFilterBeforeApplying": false,
                                 "Lifespan": 10.0,
                                 "Multiplier": 0.5,
                                 "overlayType": "GlueBasic",
@@ -1055,6 +1058,7 @@
                                 "bloonTag": "Bfb",
                                 "extraAmount": 2,
                                 "destroyProjectileIfPierceNotEnough": false,
+                                "bloonTags": null,
                                 "collisionPass": -1,
                                 "name": ""
                               },
@@ -1063,6 +1067,7 @@
                                 "bloonTag": "Zomg",
                                 "extraAmount": 4,
                                 "destroyProjectileIfPierceNotEnough": false,
+                                "bloonTags": null,
                                 "collisionPass": -1,
                                 "name": ""
                               },
@@ -1281,6 +1286,7 @@
                     "additionalRotation": 0,
                     "rotateTower": true,
                     "useMainAttackRotation": false,
+                    "ignoreMainAttackIfPaused": false,
                     "name": ""
                   },
                   {
