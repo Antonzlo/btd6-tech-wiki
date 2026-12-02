@@ -2033,5 +2033,53 @@
     ],
     "regenRemovables": [],
     "behaviours": []
+  },
+  "ScrapyardDerby": {
+    "paths": [
+      1189.7465
+    ],
+    "removables": [
+      {
+        "name": "ScrapyardDerby 1",
+        "text": "Removable Cost",
+        "cost": 500
+      },
+      {
+        "name": "ScrapyardDerby 1",
+        "text": "Removable Cost",
+        "cost": 500
+      },
+      {
+        "name": "ScrapyardDerby 1",
+        "text": "Removable Cost",
+        "cost": 500
+      },
+      {
+        "name": "ScrapyardDerby 1",
+        "text": "Removable Cost",
+        "cost": 500
+      },
+      {
+        "name": "ScrapyardDerby 1",
+        "text": "Removable Cost",
+        "cost": 500
+      },
+      {
+        "name": "ScrapyardDerby 1",
+        "text": "Removable Cost",
+        "cost": 500
+      }
+    ],
+    "speed": 1,
+    "events": [
+      "RemoveableSoldTrigger \u003E ",
+      "RemoveableSoldTrigger \u003E ",
+      "RemoveableSoldTrigger \u003E ",
+      "RemoveableSoldTrigger \u003E ",
+      "RemoveableSoldTrigger \u003E ",
+      "RemoveableSoldTrigger \u003E "
+    ],
+    "regenRemovables": [],
+    "behaviours": []
   }
 }
